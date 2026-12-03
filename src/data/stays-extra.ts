@@ -1,1 +1,1 @@
-$(cat /tmp/stays-extra-fixed.ts)
+PLACEHOLDER_TO_BE_REPLACED
