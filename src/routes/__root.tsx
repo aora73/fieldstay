@@ -28,6 +28,7 @@ export const Route = createRootRoute({
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ],
+    scripts: [{ src: "https://aora73.github.io/aora-shelf/ads/aora-ad.js", defer: true }],
   }),
   component: () => (
     <html lang="en" className="antialiased" suppressHydrationWarning>
