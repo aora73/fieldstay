@@ -31,17 +31,11 @@ export const Route = createRootRoute({
     scripts: [{ src: "https://aora73.github.io/aora-shelf/ads/aora-ad.js", defer: true }],
   }),
   component: () => (
-    <html lang="en" className="antialiased" suppressHydrationWarning>
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <PreviewHostBridge />
-        <AuthProvider>
-          <Outlet />
-        </AuthProvider>
-        <Scripts />
-      </body>
-    </html>
+    <>
+      <PreviewHostBridge />
+      <AuthProvider>
+        <Outlet />
+      </AuthProvider>
+    </>
   ),
 });
