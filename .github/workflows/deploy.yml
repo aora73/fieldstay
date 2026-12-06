@@ -22,35 +22,39 @@ jobs:
       - run: npm ci
       - name: Build with base path
         run: npx vite build --base /fieldstay/
-      - name: Create SPA entry and 404 fallback
+      - name: Prepare static site root
         run: |
-          cd .vercel/output/static
+          mkdir -p site
+          cp -r .vercel/output/static/* site/
+          cd site
           INDEX_JS=$(ls assets/index-*.js | head -1)
           CSS=$(ls assets/styles-*.css | head -1)
-          cat > index.html << 'EOF'
+          cat > index.html << EOF
 <!DOCTYPE html>
 <html lang="en" class="antialiased">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fieldstay · AORA</title>
-  <link rel="stylesheet" href="/fieldstay/PLACEHOLDER_CSS">
+  <link rel="stylesheet" href="/fieldstay/${CSS}">
   <link rel="icon" href="/fieldstay/favicon.svg">
   <meta name="theme-color" content="#001838">
 </head>
 <body>
   <div id="root"></div>
-  <script type="module" src="/fieldstay/PLACEHOLDER_JS"></script>
+  <script type="module" src="/fieldstay/${INDEX_JS}"></script>
 </body>
 </html>
 EOF
-          sed -i "s|PLACEHOLDER_CSS|$CSS|" index.html
-          sed -i "s|PLACEHOLDER_JS|$INDEX_JS|" index.html
           cp index.html 404.html
           touch .nojekyll
+          echo "=== Site root contents ==="
+          ls -la
+          echo "=== index.html ==="
+          cat index.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .vercel/output/static
+          path: site
 
   deploy:
     needs: build
