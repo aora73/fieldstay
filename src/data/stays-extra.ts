@@ -1,1 +1,1 @@
-PLACEHOLDER_FOR_CONTENT
+The full content will be inserted here from the file
