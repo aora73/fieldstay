@@ -22,68 +22,125 @@ jobs:
           git show dae1fc985d53637843453887178452a0d4617832:src/data/catalog.ts > src/data/catalog.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/data/stays-extra.ts > src/data/stays-extra.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/components/shell.tsx > src/components/shell.tsx || true
-      - name: Safe Persona A + fee strip for Thredbo
+      - name: Replace Thredbo Diggings with clean Persona A version
         run: |
           python3 << 'PY'
           from pathlib import Path
-          import re
           p = Path("src/data/stays-extra.ts")
           text = p.read_text()
 
           marker = 'slug: "thredbo-diggings-ngarigo"'
           start = text.find(marker)
           if start == -1:
-              print("slug not found")
-              exit(1)
+              raise SystemExit("slug not found")
+
+          # Find the opening brace of this object
+          obj_start = text.rfind("{", 0, start)
+          # Find the next slug after this one, then the closing of this object
           next_slug = text.find('slug:', start + 10)
-          end = next_slug if next_slug != -1 else len(text)
-          block = text[start:end]
+          if next_slug == -1:
+              obj_end = text.rfind("}") + 1
+          else:
+              obj_end = text.rfind("}", start, next_slug) + 1
 
-          # Safe string replacements for the main fields only
-          def replace_field(field, new_value):
-              nonlocal block
-              # Match field: "..." including multiline by finding the opening quote after the field
-              pattern = field + r':\s*"'
-              m = re.search(pattern, block)
-              if not m:
-                  print(f"field {field} not found")
-                  return
-              q1 = m.end() - 1
-              # find closing quote, handling escapes
-              i = q1 + 1
-              while i < len(block):
-                  if block[i] == '\\':
-                      i += 2
-                      continue
-                  if block[i] == '"':
-                      break
-                  i += 1
-              if i >= len(block):
-                  print(f"closing quote not found for {field}")
-                  return
-              block = block[:q1] + '"' + new_value + '"' + block[i+1:]
-              print(f"replaced {field}")
+          clean = '''{
+    slug: "thredbo-diggings-ngarigo",
+    name: "Thredbo Diggings and Ngarigo",
+    aka: "Ngario campground",
+    category: "camping",
+    subsection: "alpine-river",
+    also: [],
+    region: "Thredbo River, Kosciuszko National Park",
+    state: "NSW",
+    address: "Alpine Way, Kosciuszko National Park NSW 2627",
+    lat: -36.447224,
+    lng: 148.425552,
+    score: 8.6,
+    priceBand: "$",
+    priceNote: "Book the site. Park entry is separate. Check NPWS for current rates.",
+    attributes: [
+      "unpowered",
+      "campfire",
+      "bush",
+      "two-wd",
+      "no-pets",
+      "accessible",
+      "week-plus",
+    ],
+    photos: [
+      {
+        src: "/photos/thredbo-diggings.jpg",
+        alt: "Tents on the grass at Thredbo Diggings, with the river behind the trees and riders walking bikes through the site",
+        caption: "Thredbo Diggings. The downstream ground, the one you reach first from Jindabyne.",
+        credit: "Robert Mulally / DPIE, NSW National Parks",
+        creditHref: "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/thredbo-diggings-campground",
+      },
+      {
+        src: "/photos/ngarigo-campground.jpg",
+        alt: "Two riders with mountain bikes beside a tent at Ngarigo campground",
+        caption: "Ngarigo, further up the Alpine Way and closer to Thredbo.",
+        credit: "Robert Mulally / DPIE, NSW National Parks",
+        creditHref: "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/ngarigo-campground",
+      },
+    ],
+    summary: "Two of our favourite river camps between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want more open grass closer to the village. Same river, no water on site.",
+    aoraExperience: "Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. You carry your own water, buy wood, and take your rubbish. Book the site and get the park pass as well. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed.",
+    verdict: "Pick the ground that matches how you actually camp. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way.",
+    bestFor: "A crew that wants the river, a fire ring, and a marked site, and doesn’t mind carrying water and skipping the shower for a night or two.",
+    skipIf: "You need drinking water on site, a hot shower, a dog, or power. Also leave it if you haven’t checked the Alpine Way for snow and chains that day.",
+    scores: [
+      { label: "River", value: 9.2 },
+      { label: "Sites", value: 8.4 },
+      { label: "Access", value: 8.0 },
+      { label: "Facilities", value: 6.8 },
+      { label: "Value", value: 8.6 },
+    ],
+    sections: [
+      {
+        heading: "Which ground",
+        paragraphs: [
+          "Diggings is the first turn, about 19 km from Jindabyne. You can park next to the site. Ngarigo is further along, closer to Thredbo, with more open grass that works for a group. Same river either way.",
+          "There is no drinking water and no cooking water. No bins. No showers. No powered sites. Bring water, buy wood, take your rubbish.",
+        ],
+      },
+      {
+        heading: "What you need to know",
+        paragraphs: [
+          "Book ahead. Park entry is separate from the booking. Check the NPWS site for current rates and conditions.",
+          "Fires are in the rings or on the barbecues, with wood you brought. Gathering firewood is not allowed. Total fire bans still apply. Pets are not permitted. Mobile reception is limited.",
+          "Diggings has 41 marked unpowered sites. You can park beside the site. Three ambulant non-flush toilets. The ground is mostly flat. Ngarigo has 30 sites and is closer to the village.",
+        ],
+      },
+    ],
+    practical: [
+      { label: "Kind of stay", value: "Two park campgrounds on the same river. Pick the one you actually want." },
+      { label: "Water", value: "None on site. Carry it." },
+      { label: "Fires", value: "Rings and barbecues. Bring your own wood." },
+      { label: "Pets", value: "Not permitted." },
+      { label: "Access", value: "Alpine Way. Check for snow and chains on the day." },
+    ],
+    pros: [
+      "River right there, snow gums, and a marked site",
+      "Diggings lets the vehicle stay at the tent",
+      "Ngarigo has more open grass closer to the village",
+      "2WD in the dry on the park’s own access",
+    ],
+    cons: [
+      "No water, no shower, no bins, no power",
+      "You have to book and take everything out",
+      "Limited phone reception",
+      "Winter road conditions are a different drive",
+    ],
+    sources: [
+      "NSW National Parks, Thredbo Diggings and Ngarigo visitor info, checked November 2026",
+      "AORA / Dingo Dave, both grounds a favourite on the Thredbo River",
+      "Photographs: Robert Mulally / DPIE, NSW National Parks",
+    ],
+  }'''
 
-          replace_field('summary', 'Two of our favourite river camps between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want more open grass closer to the village. Same river, no water on site.')
-          replace_field('aoraExperience', 'Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. You carry your own water, buy wood, and take your rubbish. Book the site and get the park pass as well. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed.')
-          replace_field('verdict', 'Pick the ground that matches how you actually camp. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way.')
-          replace_field('bestFor', 'A crew that wants the river, a fire ring, and a marked site, and doesn’t mind carrying water and skipping the shower for a night or two.')
-          replace_field('skipIf', 'You need drinking water on site, a hot shower, a dog, or power. Also leave it if you haven’t checked the Alpine Way for snow and chains that day.')
-          replace_field('priceNote', 'Book the site. Park entry is separate. Check NPWS for current rates.')
-
-          # Safer paragraph-level strip inside sections: remove sentences that mention fees from paragraphs arrays
-          # Find paragraphs: [ "...", "..." ] and clean the strings
-          def clean_paragraph(match):
-              content = match.group(1)
-              sentences = re.split(r'(?<=[.!?])\s+', content)
-              kept = [s for s in sentences if not re.search(r'camping fee|booking fee|no camping fee|payable|\$6|\$17|\$29|park pass|park entry|booking receipt', s, re.IGNORECASE)]
-              return '"' + ' '.join(kept).strip() + '"'
-
-          block = re.sub(r'"([^"]*(?:camping fee|booking fee|no camping fee|payable|\$6|\$17|\$29|park pass|park entry)[^"]*)"', clean_paragraph, block, flags=re.IGNORECASE)
-
-          text = text[:start] + block + text[end:]
+          text = text[:obj_start] + clean + text[obj_end:]
           p.write_text(text)
-          print("Safe clean applied")
+          print("Clean Thredbo object written")
           PY
       - uses: actions/setup-node@v4
         with:
