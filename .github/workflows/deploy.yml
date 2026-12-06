@@ -22,7 +22,7 @@ jobs:
           git show dae1fc985d53637843453887178452a0d4617832:src/data/catalog.ts > src/data/catalog.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/data/stays-extra.ts > src/data/stays-extra.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/components/shell.tsx > src/components/shell.tsx || true
-      - name: Aggressive clean of Thredbo Diggings fees + Persona A
+      - name: Safe Persona A + fee strip for Thredbo
         run: |
           python3 << 'PY'
           from pathlib import Path
@@ -39,58 +39,51 @@ jobs:
           end = next_slug if next_slug != -1 else len(text)
           block = text[start:end]
 
-          # Force Persona A core fields (fees already removed from these)
-          replacements = {
-              r'summary:\s*"[^"]*"': 'summary:\n      "Two of our favourite river camps between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want more open grass closer to the village. Same river, no water on site."',
-              r'aoraExperience:\s*"[^"]*"': 'aoraExperience:\n      "Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. You carry your own water, buy wood, and take your rubbish. Book the site and get the park pass as well. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed."',
-              r'verdict:\s*"[^"]*"': 'verdict:\n      "Pick the ground that matches how you actually camp. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way."',
-              r'bestFor:\s*"[^"]*"': 'bestFor:\n      "A crew that wants the river, a fire ring, and a marked site, and doesn’t mind carrying water and skipping the shower for a night or two."',
-              r'skipIf:\s*"[^"]*"': 'skipIf:\n      "You need drinking water on site, a hot shower, a dog, or power. Also leave it if you haven’t checked the Alpine Way for snow and chains that day."',
-              r'priceNote:\s*"[^"]*"': 'priceNote:\n      "Book the site. Park entry is separate. Check NPWS for current rates."',
-          }
-          for pat, repl in replacements.items():
-              block = re.sub(pat, repl, block, count=1, flags=re.DOTALL)
+          # Safe string replacements for the main fields only
+          def replace_field(field, new_value):
+              nonlocal block
+              # Match field: "..." including multiline by finding the opening quote after the field
+              pattern = field + r':\s*"'
+              m = re.search(pattern, block)
+              if not m:
+                  print(f"field {field} not found")
+                  return
+              q1 = m.end() - 1
+              # find closing quote, handling escapes
+              i = q1 + 1
+              while i < len(block):
+                  if block[i] == '\\':
+                      i += 2
+                      continue
+                  if block[i] == '"':
+                      break
+                  i += 1
+              if i >= len(block):
+                  print(f"closing quote not found for {field}")
+                  return
+              block = block[:q1] + '"' + new_value + '"' + block[i+1:]
+              print(f"replaced {field}")
 
-          # Aggressive strip of any remaining fee language in the whole block
-          # Remove sentences containing fee-related words
-          fee_words = r'(camping fee|booking fee|no camping fee|payable|pay the rate|pay what|\$6|\$17|\$29|\$7|\$12|park pass|park entry|booking receipt)'
-          # Split on sentence boundaries and drop sentences that match
-          sentences = re.split(r'(?<=[.!?])\s+', block)
-          cleaned = []
-          for s in sentences:
-              if re.search(fee_words, s, re.IGNORECASE):
-                  continue
-              cleaned.append(s)
-          block = ' '.join(cleaned)
+          replace_field('summary', 'Two of our favourite river camps between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want more open grass closer to the village. Same river, no water on site.')
+          replace_field('aoraExperience', 'Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. You carry your own water, buy wood, and take your rubbish. Book the site and get the park pass as well. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed.')
+          replace_field('verdict', 'Pick the ground that matches how you actually camp. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way.')
+          replace_field('bestFor', 'A crew that wants the river, a fire ring, and a marked site, and doesn’t mind carrying water and skipping the shower for a night or two.')
+          replace_field('skipIf', 'You need drinking water on site, a hot shower, a dog, or power. Also leave it if you haven’t checked the Alpine Way for snow and chains that day.')
+          replace_field('priceNote', 'Book the site. Park entry is separate. Check NPWS for current rates.')
 
-          # Extra targeted removals for common leftover phrases
-          block = re.sub(r'Camping fees are payable[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'The (campground )?pages still say[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'Ignore that line[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'Pay the rate[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'On the Alpine Way that is[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'Motorcycles are[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'A booking receipt is not a park pass\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'Park entry is extra[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'The camping fee is (payable|real)[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'Do not (budget from|use) the[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'You pay to camp[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'The park page still says[^.]*\.', '', block, flags=re.IGNORECASE)
-          block = re.sub(r'Payable\.', '', block, flags=re.IGNORECASE)
+          # Safer paragraph-level strip inside sections: remove sentences that mention fees from paragraphs arrays
+          # Find paragraphs: [ "...", "..." ] and clean the strings
+          def clean_paragraph(match):
+              content = match.group(1)
+              sentences = re.split(r'(?<=[.!?])\s+', content)
+              kept = [s for s in sentences if not re.search(r'camping fee|booking fee|no camping fee|payable|\$6|\$17|\$29|park pass|park entry|booking receipt', s, re.IGNORECASE)]
+              return '"' + ' '.join(kept).strip() + '"'
 
-          # Clean whitespace
-          block = re.sub(r'\n\s*\n\s*\n+', '\n\n', block)
-          block = re.sub(r'  +', ' ', block)
-          block = re.sub(r' \.', '.', block)
+          block = re.sub(r'"([^"]*(?:camping fee|booking fee|no camping fee|payable|\$6|\$17|\$29|park pass|park entry)[^"]*)"', clean_paragraph, block, flags=re.IGNORECASE)
 
           text = text[:start] + block + text[end:]
           p.write_text(text)
-          print("Aggressive fee clean applied")
-          # Quick check
-          if re.search(r'camping fee|booking fee|\$6|\$17', block, re.IGNORECASE):
-              print("WARNING: residual fee language may remain")
-          else:
-              print("No obvious fee language left in block")
+          print("Safe clean applied")
           PY
       - uses: actions/setup-node@v4
         with:
