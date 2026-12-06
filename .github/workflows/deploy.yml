@@ -34,12 +34,12 @@ jobs:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fieldstay · AORA</title>
-  <link rel="stylesheet" href="/$CSS">
+  <link rel="stylesheet" href="/fieldstay/$CSS">
   <link rel="icon" href="/fieldstay/favicon.svg">
 </head>
 <body>
   <div id="root"></div>
-  <script type="module" src="/$INDEX_JS"></script>
+  <script type="module" src="/fieldstay/$INDEX_JS"></script>
 </body>
 </html>
 EOF
