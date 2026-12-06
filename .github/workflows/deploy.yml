@@ -22,37 +22,92 @@ jobs:
           git show dae1fc985d53637843453887178452a0d4617832:src/data/catalog.ts > src/data/catalog.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/data/stays-extra.ts > src/data/stays-extra.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/components/shell.tsx > src/components/shell.tsx || true
-      - name: Clean and Persona A rewrite for Thredbo Diggings
+      - name: Persona A rewrite and strip all camping fee mentions
         run: |
           python3 << 'PY'
           from pathlib import Path
+          import re
           p = Path("src/data/stays-extra.ts")
           text = p.read_text()
 
-          # Persona A rewrites for Thredbo Diggings and Ngarigo
-          text = text.replace(
-            'summary:\n      "A favourite pair of booked camps on the Thredbo River, between Jindabyne and Thredbo. A camping fee at both, the same river, no water. Diggings if the vehicle stays at the tent. Ngarigo if you want the ground closer to the village.",',
-            'summary:\n      "Two of our favourite river camps between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want more open grass closer to the village. Same river, no water, and you actually pay to camp.",'
-          )
-          text = text.replace(
-            'aoraExperience:\n      "AORA and Dingo Dave count both as a favourite. This entry does not invent a site number or a date. They are the river camps you use when the night should be under the gums rather than in a Jindabyne apartment, and when Thredbo is a short drive up the Alpine Way rather than the place you have to sleep. Diggings is the first turn, about the 19 kilometre mark from Jindabyne, with the vehicle beside the site. Ngarigo is the next one, the turn the park puts at about 23 kilometres along the Alpine Way, closer to the village, with a cleared grassy area the page calls good for a group. The Thredbo Valley Track joins them. A camp board reading, not a park measurement, puts that walk or ride at 4.8 kilometres one way. Carry water for both. Buy wood. Take the rubbish. The camping fee is payable. Do not budget from the line on the park page that says there is no camping fee. Book the site, and buy the park pass as well. We would send a crew that can live without a shower for a night or three. We would not send a dog, a rig that needs a powered pedestal, or anyone who booked a village bed and expected the river to be it.",',
-            'aoraExperience:\n      "Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. You carry your own water, buy wood, and take your rubbish. The camping fee is real — ignore the old “no camping fee” line on the park page. Book the site and get the park pass as well. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed.",'
-          )
-          text = text.replace(
-            'verdict:\n      "The Thredbo River camps, treated as one choice. Diggings for a vehicle at the tent. Ngarigo for the ground nearer Thredbo. Book either one, and do not turn up hoping a site is spare.",',
-            'verdict:\n      "Pick the ground that matches how you actually camp. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way.",'
-          )
-          text = text.replace(
-            'bestFor:\n      "A crew that wants the river between Jindabyne and Thredbo, with a fire ring and a marked site, and will pay the camping fee on the booking.",',
-            'bestFor:\n      "A crew that wants the river, a fire ring, and a marked site, and doesn’t mind carrying water and skipping the shower for a night or two.",'
-          )
-          text = text.replace(
-            'skipIf:\n      "You need drinking water on site, a hot shower, a dog, or a powered site. Also skip it if the Alpine Way is the plan and you have not checked snow and chains for that day.",',
-            'skipIf:\n      "You need drinking water on site, a hot shower, a dog, or power. Also leave it if you haven’t checked the Alpine Way for snow and chains that day.",'
-          )
+          # Locate the Thredbo Diggings stay block
+          marker = 'slug: "thredbo-diggings-ngarigo"'
+          start = text.find(marker)
+          if start == -1:
+              print("slug not found")
+          else:
+              # Find the end of this object (next slug or end of array roughly)
+              next_slug = text.find('slug:', start + 10)
+              end = next_slug if next_slug != -1 else len(text)
+              block = text[start:end]
 
-          p.write_text(text)
-          print("Persona A rewrite applied")
+              # Persona A core fields, fees removed
+              block = re.sub(
+                  r'summary:\s*"[^"]*"',
+                  'summary:\n      "Two of our favourite river camps between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want more open grass closer to the village. Same river, no water on site."',
+                  block,
+                  count=1
+              )
+              block = re.sub(
+                  r'aoraExperience:\s*"[^"]*"',
+                  'aoraExperience:\n      "Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. You carry your own water, buy wood, and take your rubbish. Book the site and get the park pass as well. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed."',
+                  block,
+                  count=1
+              )
+              block = re.sub(
+                  r'verdict:\s*"[^"]*"',
+                  'verdict:\n      "Pick the ground that matches how you actually camp. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way."',
+                  block,
+                  count=1
+              )
+              block = re.sub(
+                  r'bestFor:\s*"[^"]*"',
+                  'bestFor:\n      "A crew that wants the river, a fire ring, and a marked site, and doesn’t mind carrying water and skipping the shower for a night or two."',
+                  block,
+                  count=1
+              )
+              block = re.sub(
+                  r'skipIf:\s*"[^"]*"',
+                  'skipIf:\n      "You need drinking water on site, a hot shower, a dog, or power. Also leave it if you haven’t checked the Alpine Way for snow and chains that day."',
+                  block,
+                  count=1
+              )
+              block = re.sub(
+                  r'priceNote:\s*"[^"]*"',
+                  'priceNote:\n      "Book the site. Park entry is separate. Check NPWS for current rates."',
+                  block,
+                  count=1
+              )
+
+              # Strip remaining fee language from the rest of the block
+              fee_patterns = [
+                  r'Camping fees are payable at both grounds\.[^.]*\.',
+                  r'The campground pages still say there is no camping fee and only a \$6 booking fee\.[^.]*\.',
+                  r'That line is wrong\.[^.]*\.',
+                  r'Pay the rate on the booking for the nights you want, and pay the park entry as well\.[^.]*\.',
+                  r'On the Alpine Way that is \$17 a vehicle per day[^.]*\.',
+                  r'Motorcycles are \$7 and \$12\.[^.]*\.',
+                  r'A booking receipt is not a park pass\.',
+                  r'Camping fees are payable at both grounds\.[^.]*',
+                  r'The pages still say there is no camping fee and only a \$6 booking fee\.[^.]*',
+                  r'Ignore that line and pay what the booking charges for the nights\.',
+                  r'Park entry is extra: \$17 a vehicle per day[^.]*\.',
+                  r'The camping fee is payable\.[^.]*',
+                  r'Do not budget from the line on the park page that says there is no camping fee\.',
+                  r'Payable\. Do not use the \'no camping fee\' line on the park page',
+                  r'You pay to camp\.[^.]*',
+                  r'The park page still says it’s free — that’s wrong\.',
+              ]
+              for pat in fee_patterns:
+                  block = re.sub(pat, '', block, flags=re.IGNORECASE)
+
+              # Clean up extra spaces/newlines left behind
+              block = re.sub(r'\n\s*\n\s*\n', '\n\n', block)
+              block = re.sub(r'  +', ' ', block)
+
+              text = text[:start] + block + text[end:]
+              p.write_text(text)
+              print("Fees stripped and Persona A applied")
           PY
       - uses: actions/setup-node@v4
         with:
