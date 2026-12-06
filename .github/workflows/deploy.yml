@@ -27,66 +27,52 @@ jobs:
         run: |
           python3 << 'PY'
           from pathlib import Path
-          import re
           p = Path("src/data/stays-extra.ts")
           text = p.read_text()
 
-          # summary
+          # Force replace the entire aoraExperience for this stay by locating the slug and the field
+          marker = 'slug: "thredbo-diggings-ngarigo"'
+          idx = text.find(marker)
+          if idx == -1:
+              print("slug not found")
+          else:
+              # find aoraExperience after this slug
+              aora_idx = text.find('aoraExperience:', idx)
+              if aora_idx != -1:
+                  # find the opening quote
+                  q1 = text.find('"', aora_idx)
+                  # find the closing quote (next unescaped)
+                  q2 = text.find('"', q1 + 1)
+                  # in case of multiline, look further
+                  while q2 != -1 and text[q2-1] == '\\':
+                      q2 = text.find('"', q2 + 1)
+                  if q1 != -1 and q2 != -1:
+                      new_val = '"Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park next to the site. Ngarigo is the next one, closer to Thredbo, with more open grass for a group. Carry water, buy wood, take your rubbish. Book ahead. Check NPWS for current fees. Fine for a night or two without a shower. Not if you need power, a dog, or a proper bed."'
+                      text = text[:q1] + new_val + text[q2+1:]
+                      print("aoraExperience replaced")
+
+          # other cleanups
           text = text.replace(
             "A favourite pair of booked camps on the Thredbo River, between Jindabyne and Thredbo. A camping fee at both, the same river, no water. Diggings if the vehicle stays at the tent. Ngarigo if you want the ground closer to the village.",
             "Two favourite camps on the Thredbo River between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want to be closer to the village. Same river, no water on site. Book ahead."
           )
-
-          # Full replace of the long aoraExperience paragraph
-          old_aora_start = "AORA and Dingo Dave count both as a favourite."
-          # Find and replace the entire aoraExperience string by matching from start to the end of that field
-          text = re.sub(
-            r'aoraExperience:\s*"[^"]*"',
-            'aoraExperience: "Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park next to the site. Ngarigo is the next one, closer to Thredbo, with more open grass for a group. Carry water, buy wood, take your rubbish. Book ahead. Check NPWS for current fees. Fine for a night or two without a shower. Not if you need power, a dog, or a proper bed."',
-            text,
-            count=1
-          )
-
-          # verdict
           text = text.replace(
             "The Thredbo River camps, treated as one choice. Diggings for a vehicle at the tent. Ngarigo for the ground nearer Thredbo. Book either one, and do not turn up hoping a site is spare.",
             "The Thredbo River camps. Diggings if you want the vehicle beside the tent. Ngarigo if you want the ground closer to the village. Be sure to pre-book."
           )
-
-          # bestFor
           text = text.replace(
             "A crew that wants the river between Jindabyne and Thredbo, with a fire ring and a marked site, and will pay the camping fee on the booking.",
             "A crew that wants the river between Jindabyne and Thredbo, with a fire ring and a marked site."
           )
-
-          # photo caption
           text = text.replace(
             "Ngarigo, further up the Alpine Way and closer to Thredbo. The spelling on the park page is Ngarigo, not Ngario.",
             "Ngarigo, further up the Alpine Way and closer to Thredbo."
           )
-
-          # practical
           text = text.replace("Two NPWS campgrounds, one review. Book the ground you mean", "Two park campgrounds on the same river.")
           text = text.replace("Payable. Do not use the 'no camping fee' line on the park page", "See NPWS website")
 
-          # priceNote
-          text = re.sub(
-            r'Camping fees are payable at both grounds\..*?A booking receipt is not a park pass\.',
-            'See the NPWS website for current camping fees and park entry.',
-            text,
-            flags=re.DOTALL
-          )
-
-          # sources
-          text = text.replace(
-            "Dingo Dave, Australian Offroad Academy, written November 2026: both grounds are a favourite on the Thredbo River, and camping fees are payable. The 'no camping fee' line on the park pages is not the tariff. No invented site, no invented night, and no dollar amount beyond what the booking shows",
-            "Dingo Dave, Australian Offroad Academy, November 2026: both grounds are a favourite on the Thredbo River."
-          )
-
-          text = re.sub(r'\$[0-9]+[^"\n]*', 'See NPWS website', text)
-
           p.write_text(text)
-          print("Clean rewrite applied")
+          print("Done")
           PY
       - uses: actions/setup-node@v4
         with:
