@@ -20,7 +20,31 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build with base path
+        run: npx vite build --base /fieldstay/
+      - name: Create SPA entry and 404 fallback
+        run: |
+          cd .vercel/output/static
+          INDEX_JS=$(ls assets/index-*.js | head -1)
+          CSS=$(ls assets/styles-*.css | head -1)
+          cat > index.html << EOF
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldstay · AORA</title>
+  <link rel="stylesheet" href="/$CSS">
+  <link rel="icon" href="/fieldstay/favicon.svg">
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/$INDEX_JS"></script>
+</body>
+</html>
+EOF
+          cp index.html 404.html
+          touch .nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .vercel/output/static
