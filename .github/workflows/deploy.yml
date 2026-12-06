@@ -20,7 +20,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build static (client-only, matches other AORA apps)
+      - name: Prefix photo paths for Pages base
+        run: |
+          find src/data -name '*.ts' -exec sed -i 's|"/photos/|"/fieldstay/photos/|g' {} \;
+      - name: Build static
         run: npx vite build --config vite.static.config.ts
       - name: SPA fallback
         run: |
