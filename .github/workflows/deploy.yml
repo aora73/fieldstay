@@ -37,14 +37,14 @@ jobs:
             "Two favourite camps on the Thredbo River between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want to be closer to the village. Same river, no water on site. Book ahead."
           )
 
-          # aoraExperience (shorten by key phrases)
-          text = text.replace(
-            "AORA and Dingo Dave count both as a favourite. This entry does not invent a site number or a date. ",
-            "Both of these are a favourite of ours. "
-          )
-          text = text.replace(
-            "The camping fee is payable. Do not budget from the line on the park page that says there is no camping fee. Book the site, and buy the park pass as well. ",
-            "Book ahead. Check the NPWS website for current fees. "
+          # Full replace of the long aoraExperience paragraph
+          old_aora_start = "AORA and Dingo Dave count both as a favourite."
+          # Find and replace the entire aoraExperience string by matching from start to the end of that field
+          text = re.sub(
+            r'aoraExperience:\s*"[^"]*"',
+            'aoraExperience: "Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park next to the site. Ngarigo is the next one, closer to Thredbo, with more open grass for a group. Carry water, buy wood, take your rubbish. Book ahead. Check NPWS for current fees. Fine for a night or two without a shower. Not if you need power, a dog, or a proper bed."',
+            text,
+            count=1
           )
 
           # verdict
@@ -77,13 +77,12 @@ jobs:
             flags=re.DOTALL
           )
 
-          # sources first line
+          # sources
           text = text.replace(
             "Dingo Dave, Australian Offroad Academy, written November 2026: both grounds are a favourite on the Thredbo River, and camping fees are payable. The 'no camping fee' line on the park pages is not the tariff. No invented site, no invented night, and no dollar amount beyond what the booking shows",
             "Dingo Dave, Australian Offroad Academy, November 2026: both grounds are a favourite on the Thredbo River."
           )
 
-          # blunt remaining dollar signs in this entry
           text = re.sub(r'\$[0-9]+[^"\n]*', 'See NPWS website', text)
 
           p.write_text(text)
