@@ -32,11 +32,9 @@ export function Browser({
     sort: value.sort,
   });
 
-  function toggleAttr(id: string) {
-    const attrs = value.attrs.includes(id)
-      ? value.attrs.filter((item) => item !== id)
-      : [...value.attrs, id];
-    onChange({ ...value, attrs });
+  function setGroupAttrs(groupIds: string[], selected: string[]) {
+    const other = value.attrs.filter((id) => !groupIds.includes(id));
+    onChange({ ...value, attrs: [...other, ...selected] });
   }
 
   return (
@@ -87,69 +85,71 @@ export function Browser({
         </label>
 
         {subsections && subsections.length > 0 ? (
-          <fieldset className="flex flex-col gap-2">
-            <legend className="text-sm font-medium">Subsection</legend>
-            <div className="flex flex-wrap gap-2">
-              <FilterChip
-                pressed={value.subsection === ""}
-                onClick={() => onChange({ ...value, subsection: "" })}
-                label="All"
-              />
+          <label className="flex flex-col gap-2 text-sm font-medium">
+            Subsection
+            <select
+              value={value.subsection}
+              onChange={(event) => onChange({ ...value, subsection: event.target.value })}
+              className="min-h-11 rounded-lg border border-line bg-card px-3 text-base font-normal"
+            >
+              <option value="">All</option>
               {subsections.map((sub) => (
-                <FilterChip
-                  key={sub.id}
-                  pressed={value.subsection === sub.id}
-                  onClick={() =>
-                    onChange({
-                      ...value,
-                      subsection: value.subsection === sub.id ? "" : sub.id,
-                    })
-                  }
-                  label={sub.label}
-                />
+                <option key={sub.id} value={sub.id}>
+                  {sub.label}
+                </option>
               ))}
-            </div>
-          </fieldset>
+            </select>
+          </label>
         ) : null}
 
         {!lockCategory ? (
-          <fieldset className="flex flex-col gap-2">
-            <legend className="text-sm font-medium">Category</legend>
-            <div className="flex flex-wrap gap-2">
-              {[
-                ["", "All"],
-                ["hotel", "Hotels"],
-                ["resort", "Resorts"],
-                ["camping", "Camping"],
-                ["tourist-park", "Tourist parks"],
-              ].map(([id, label]) => (
-                <FilterChip
-                  key={id || "all"}
-                  pressed={value.category === id}
-                  onClick={() => onChange({ ...value, category: id, subsection: "" })}
-                  label={label}
-                />
-              ))}
-            </div>
-          </fieldset>
+          <label className="flex flex-col gap-2 text-sm font-medium">
+            Category
+            <select
+              value={value.category}
+              onChange={(event) => onChange({ ...value, category: event.target.value, subsection: "" })}
+              className="min-h-11 rounded-lg border border-line bg-card px-3 text-base font-normal"
+            >
+              <option value="">All</option>
+              <option value="hotel">Hotels</option>
+              <option value="resort">Resorts</option>
+              <option value="camping">Camping</option>
+              <option value="tourist-park">Tourist parks</option>
+            </select>
+          </label>
         ) : null}
 
         <div className="flex flex-col gap-4">
-          {attributesByGroup().map((group) => (
-            <fieldset key={group.group} className="flex flex-col gap-2">
-              <legend className="text-sm font-medium">{group.group}</legend>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((attr) => (
-                  <FilterChip
-                    key={attr.id}
-                    pressed={value.attrs.includes(attr.id)}
-                    onClick={() => toggleAttr(attr.id)}
-                    label={attr.label}
-                  />
-                ))}
-              </div>
-            </fieldset>
-          ))}
+          {attributesByGroup().map((group) => {
+            const groupIds = group.items.map((a) => a.id);
+            const selected = value.attrs.filter((id) => groupIds.includes(id));
+            return (
+              <label key={group.group} className="flex flex-col gap-2 text-sm font-medium">
+                {group.group}
+                <select
+                  multiple
+                  value={selected}
+                  onChange={(event) => {
+                    const next = Array.from(event.target.selectedOptions).map((o) => o.value);
+                    setGroupAttrs(groupIds, next);
+                  }}
+                  className="min-h-[6.5rem] rounded-lg border border-line bg-card px-3 py-2 text-base font-normal"
+                  size={Math.min(group.items.length, 6)}
+                >
+                  {group.items.map((attr) => (
+                    <option key={attr.id} value={attr.id}>
+                      {attr.label}
+                    </option>
+                  ))}
+                </select>
+                {selected.length > 0 ? (
+                  <span className="text-xs font-normal text-muted">
+                    {selected.length} selected (hold Ctrl/Cmd to pick more)
+                  </span>
+                ) : null}
+              </label>
+            );
+          })}
         </div>
 
         {value.attrs.length > 0 ? (
@@ -190,28 +190,5 @@ export function Browser({
         )}
       </div>
     </div>
-  );
-}
-
-function FilterChip({
-  pressed,
-  onClick,
-  label,
-}: {
-  pressed: boolean;
-  onClick: () => void;
-  label: string;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm ${
-        pressed ? "bg-ink text-paper" : "border border-line bg-card text-ink"
-      }`}
-    >
-      {label}
-    </button>
   );
 }
