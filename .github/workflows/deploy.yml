@@ -21,20 +21,24 @@ jobs:
         run: |
           git show dae1fc985d53637843453887178452a0d4617832:src/data/catalog.ts > src/data/catalog.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/data/stays-extra.ts > src/data/stays-extra.ts
-          echo "Restored. Catalog lines:" $(wc -l < src/data/catalog.ts)
+          # Also restore components if they were overwritten
+          git show dae1fc985d53637843453887178452a0d4617832:src/components/shell.tsx > src/components/shell.tsx || true
+          git show dae1fc985d53637843453887178452a0d4617832:src/routes/index.tsx > src/routes/index.tsx || true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Prefix photo paths for Pages base
+      - name: Prefix all absolute asset paths for Pages base
         run: |
-          find src/data -name '*.ts' -exec sed -i 's|"/photos/|"/fieldstay/photos/|g' {} \;
+          find src -name '*.ts' -o -name '*.tsx' | xargs sed -i \
+            -e 's|"/photos/|"/fieldstay/photos/|g' \
+            -e 's|"/aora-mark.png|"/fieldstay/aora-mark.png|g' \
+            -e 's|"/aora-logo.png|"/fieldstay/aora-logo.png|g'
       - name: Build static
         run: npx vite build --config vite.static.config.ts
       - name: Verify and prepare dist
         run: |
-          ls -la dist/
           test -f dist/index.html
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
