@@ -25,7 +25,6 @@ jobs:
           git show dae1fc985d53637843453887178452a0d4617832:src/routes/index.tsx > src/routes/index.tsx || true
       - name: Humanise Thredbo Diggings text
         run: |
-          # Rewrite the robotic aoraExperience and two practical lines
           python3 << 'PY'
           from pathlib import Path
           p = Path("src/data/stays-extra.ts")
@@ -33,8 +32,8 @@ jobs:
           old_aora = 'AORA and Dingo Dave count both as a favourite. This entry does not invent a site number or a date. They are the river camps you use when the night should be under the gums rather than in a Jindabyne apartment, and when Thredbo is a short drive up the Alpine Way rather than the place you have to sleep. Diggings is the first turn, about the 19 kilometre mark from Jindabyne, with the vehicle beside the site. Ngarigo is the next one, the turn the park puts at about 23 kilometres along the Alpine Way, closer to the village, with a cleared grassy area the page calls good for a group. The Thredbo Valley Track joins them. A camp board reading, not a park measurement, puts that walk or ride at 4.8 kilometres one way. Carry water for both. Buy wood. Take the rubbish. The camping fee is payable. Do not budget from the line on the park page that says there is no camping fee. Book the site, and buy the park pass as well. We would send a crew that can live without a shower for a night or three. We would not send a dog, a rig that needs a powered pedestal, or anyone who booked a village bed and expected the river to be it.'
           new_aora = 'Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. You carry your own water, buy wood, and take your rubbish. The camping fee is real — ignore the old “no camping fee” line on the park page. Book the site and get the park pass as well. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed.'
           text = text.replace(old_aora, new_aora)
-          text = text.replace('Two NPWS campgrounds, one review. Book the ground you mean', 'Two park campgrounds on the same river. Pick the one you actually want.')
-          text = text.replace("Payable. Do not use the 'no camping fee' line on the park page", "You pay to camp. The park page still says it’s free — that’s wrong.")
+          text = text.replace('Two NPWS campgrounds, one review. Book the ground you mean', 'Two park campgrounds on the same river.')
+          text = text.replace("Payable. Do not use the 'no camping fee' line on the park page", "Payment required")
           p.write_text(text)
           print("Human rewrite applied")
           PY
