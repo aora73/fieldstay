@@ -15,10 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Restore data files from known good commit
         run: |
           git show dae1fc985d53637843453887178452a0d4617832:src/data/catalog.ts > src/data/catalog.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/data/stays-extra.ts > src/data/stays-extra.ts
+          echo "Restored. Catalog lines:" $(wc -l < src/data/catalog.ts)
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -35,8 +38,7 @@ jobs:
           test -f dist/index.html
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
-          echo "=== index.html head ==="
-          head -20 dist/index.html
+          head -15 dist/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
