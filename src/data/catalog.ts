@@ -20,6 +20,5 @@ export {
 } from "./stay-model";
 
 export const STAYS: Stay[] = [
-  // ... full content will be replaced by the build-time sed which expects /photos/
-  // Temporary minimal to restore build; full data is in history
+  ...EXTRA_STAYS,
 ];
