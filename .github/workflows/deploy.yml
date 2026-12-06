@@ -29,7 +29,6 @@ jobs:
           p = Path("src/data/stays-extra.ts")
           text = p.read_text()
 
-          # Exact string replacements only. No structural changes.
           replacements = [
               (
                   'A favourite pair of booked camps on the Thredbo River, between Jindabyne and Thredbo. A camping fee at both, the same river, no water. Diggings if the vehicle stays at the tent. Ngarigo if you want the ground closer to the village.',
@@ -41,7 +40,7 @@ jobs:
               ),
               (
                   'The Thredbo River camps, treated as one choice. Diggings for a vehicle at the tent. Ngarigo for the ground nearer Thredbo. Book either one, and do not turn up hoping a site is spare.',
-                  'Pick the ground that matches how you actually camp. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way.'
+                  'Choose the campsite that matches your style. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way.'
               ),
               (
                   'A crew that wants the river between Jindabyne and Thredbo, with a fire ring and a marked site, and will pay the camping fee on the booking.',
@@ -60,9 +59,9 @@ jobs:
           for old, new in replacements:
               if old in text:
                   text = text.replace(old, new)
-                  print("replaced:", old[:60], "...")
+                  print("replaced:", old[:50])
               else:
-                  print("NOT FOUND:", old[:60], "...")
+                  print("NOT FOUND:", old[:50])
 
           p.write_text(text)
           print("Done")
