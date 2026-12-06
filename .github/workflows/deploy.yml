@@ -22,7 +22,7 @@ jobs:
           git show dae1fc985d53637843453887178452a0d4617832:src/data/catalog.ts > src/data/catalog.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/data/stays-extra.ts > src/data/stays-extra.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/components/shell.tsx > src/components/shell.tsx || true
-      - name: Persona A rewrite and strip all camping fee mentions
+      - name: Aggressive clean of Thredbo Diggings fees + Persona A
         run: |
           python3 << 'PY'
           from pathlib import Path
@@ -30,84 +30,67 @@ jobs:
           p = Path("src/data/stays-extra.ts")
           text = p.read_text()
 
-          # Locate the Thredbo Diggings stay block
           marker = 'slug: "thredbo-diggings-ngarigo"'
           start = text.find(marker)
           if start == -1:
               print("slug not found")
+              exit(1)
+          next_slug = text.find('slug:', start + 10)
+          end = next_slug if next_slug != -1 else len(text)
+          block = text[start:end]
+
+          # Force Persona A core fields (fees already removed from these)
+          replacements = {
+              r'summary:\s*"[^"]*"': 'summary:\n      "Two of our favourite river camps between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want more open grass closer to the village. Same river, no water on site."',
+              r'aoraExperience:\s*"[^"]*"': 'aoraExperience:\n      "Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. You carry your own water, buy wood, and take your rubbish. Book the site and get the park pass as well. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed."',
+              r'verdict:\s*"[^"]*"': 'verdict:\n      "Pick the ground that matches how you actually camp. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way."',
+              r'bestFor:\s*"[^"]*"': 'bestFor:\n      "A crew that wants the river, a fire ring, and a marked site, and doesn’t mind carrying water and skipping the shower for a night or two."',
+              r'skipIf:\s*"[^"]*"': 'skipIf:\n      "You need drinking water on site, a hot shower, a dog, or power. Also leave it if you haven’t checked the Alpine Way for snow and chains that day."',
+              r'priceNote:\s*"[^"]*"': 'priceNote:\n      "Book the site. Park entry is separate. Check NPWS for current rates."',
+          }
+          for pat, repl in replacements.items():
+              block = re.sub(pat, repl, block, count=1, flags=re.DOTALL)
+
+          # Aggressive strip of any remaining fee language in the whole block
+          # Remove sentences containing fee-related words
+          fee_words = r'(camping fee|booking fee|no camping fee|payable|pay the rate|pay what|\$6|\$17|\$29|\$7|\$12|park pass|park entry|booking receipt)'
+          # Split on sentence boundaries and drop sentences that match
+          sentences = re.split(r'(?<=[.!?])\s+', block)
+          cleaned = []
+          for s in sentences:
+              if re.search(fee_words, s, re.IGNORECASE):
+                  continue
+              cleaned.append(s)
+          block = ' '.join(cleaned)
+
+          # Extra targeted removals for common leftover phrases
+          block = re.sub(r'Camping fees are payable[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'The (campground )?pages still say[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'Ignore that line[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'Pay the rate[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'On the Alpine Way that is[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'Motorcycles are[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'A booking receipt is not a park pass\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'Park entry is extra[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'The camping fee is (payable|real)[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'Do not (budget from|use) the[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'You pay to camp[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'The park page still says[^.]*\.', '', block, flags=re.IGNORECASE)
+          block = re.sub(r'Payable\.', '', block, flags=re.IGNORECASE)
+
+          # Clean whitespace
+          block = re.sub(r'\n\s*\n\s*\n+', '\n\n', block)
+          block = re.sub(r'  +', ' ', block)
+          block = re.sub(r' \.', '.', block)
+
+          text = text[:start] + block + text[end:]
+          p.write_text(text)
+          print("Aggressive fee clean applied")
+          # Quick check
+          if re.search(r'camping fee|booking fee|\$6|\$17', block, re.IGNORECASE):
+              print("WARNING: residual fee language may remain")
           else:
-              # Find the end of this object (next slug or end of array roughly)
-              next_slug = text.find('slug:', start + 10)
-              end = next_slug if next_slug != -1 else len(text)
-              block = text[start:end]
-
-              # Persona A core fields, fees removed
-              block = re.sub(
-                  r'summary:\s*"[^"]*"',
-                  'summary:\n      "Two of our favourite river camps between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want more open grass closer to the village. Same river, no water on site."',
-                  block,
-                  count=1
-              )
-              block = re.sub(
-                  r'aoraExperience:\s*"[^"]*"',
-                  'aoraExperience:\n      "Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. You carry your own water, buy wood, and take your rubbish. Book the site and get the park pass as well. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed."',
-                  block,
-                  count=1
-              )
-              block = re.sub(
-                  r'verdict:\s*"[^"]*"',
-                  'verdict:\n      "Pick the ground that matches how you actually camp. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way."',
-                  block,
-                  count=1
-              )
-              block = re.sub(
-                  r'bestFor:\s*"[^"]*"',
-                  'bestFor:\n      "A crew that wants the river, a fire ring, and a marked site, and doesn’t mind carrying water and skipping the shower for a night or two."',
-                  block,
-                  count=1
-              )
-              block = re.sub(
-                  r'skipIf:\s*"[^"]*"',
-                  'skipIf:\n      "You need drinking water on site, a hot shower, a dog, or power. Also leave it if you haven’t checked the Alpine Way for snow and chains that day."',
-                  block,
-                  count=1
-              )
-              block = re.sub(
-                  r'priceNote:\s*"[^"]*"',
-                  'priceNote:\n      "Book the site. Park entry is separate. Check NPWS for current rates."',
-                  block,
-                  count=1
-              )
-
-              # Strip remaining fee language from the rest of the block
-              fee_patterns = [
-                  r'Camping fees are payable at both grounds\.[^.]*\.',
-                  r'The campground pages still say there is no camping fee and only a \$6 booking fee\.[^.]*\.',
-                  r'That line is wrong\.[^.]*\.',
-                  r'Pay the rate on the booking for the nights you want, and pay the park entry as well\.[^.]*\.',
-                  r'On the Alpine Way that is \$17 a vehicle per day[^.]*\.',
-                  r'Motorcycles are \$7 and \$12\.[^.]*\.',
-                  r'A booking receipt is not a park pass\.',
-                  r'Camping fees are payable at both grounds\.[^.]*',
-                  r'The pages still say there is no camping fee and only a \$6 booking fee\.[^.]*',
-                  r'Ignore that line and pay what the booking charges for the nights\.',
-                  r'Park entry is extra: \$17 a vehicle per day[^.]*\.',
-                  r'The camping fee is payable\.[^.]*',
-                  r'Do not budget from the line on the park page that says there is no camping fee\.',
-                  r'Payable\. Do not use the \'no camping fee\' line on the park page',
-                  r'You pay to camp\.[^.]*',
-                  r'The park page still says it’s free — that’s wrong\.',
-              ]
-              for pat in fee_patterns:
-                  block = re.sub(pat, '', block, flags=re.IGNORECASE)
-
-              # Clean up extra spaces/newlines left behind
-              block = re.sub(r'\n\s*\n\s*\n', '\n\n', block)
-              block = re.sub(r'  +', ' ', block)
-
-              text = text[:start] + block + text[end:]
-              p.write_text(text)
-              print("Fees stripped and Persona A applied")
+              print("No obvious fee language left in block")
           PY
       - uses: actions/setup-node@v4
         with:
