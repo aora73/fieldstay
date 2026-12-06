@@ -22,50 +22,37 @@ jobs:
           git show dae1fc985d53637843453887178452a0d4617832:src/data/catalog.ts > src/data/catalog.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/data/stays-extra.ts > src/data/stays-extra.ts
           git show dae1fc985d53637843453887178452a0d4617832:src/components/shell.tsx > src/components/shell.tsx || true
-      - name: Clean Thredbo Diggings review
+      - name: Clean and Persona A rewrite for Thredbo Diggings
         run: |
           python3 << 'PY'
           from pathlib import Path
           p = Path("src/data/stays-extra.ts")
           text = p.read_text()
 
-          marker = 'slug: "thredbo-diggings-ngarigo"'
-          idx = text.find(marker)
-          if idx == -1:
-              print("slug not found")
-          else:
-              aora_idx = text.find('aoraExperience:', idx)
-              if aora_idx != -1:
-                  q1 = text.find('"', aora_idx)
-                  q2 = text.find('"', q1 + 1)
-                  while q2 != -1 and text[q2-1] == '\\':
-                      q2 = text.find('"', q2 + 1)
-                  if q1 != -1 and q2 != -1:
-                      new_val = '"Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park next to the site. Ngarigo is the next one, closer to Thredbo, with more open grass for a group. Carry water, buy wood, take your rubbish. Book ahead. Check NPWS for current fees. Fine for a night or two without a shower. Not if you need power, a dog, or a proper bed."'
-                      text = text[:q1] + new_val + text[q2+1:]
-                      print("aoraExperience replaced")
-
+          # Persona A rewrites for Thredbo Diggings and Ngarigo
           text = text.replace(
-            "A favourite pair of booked camps on the Thredbo River, between Jindabyne and Thredbo. A camping fee at both, the same river, no water. Diggings if the vehicle stays at the tent. Ngarigo if you want the ground closer to the village.",
-            "Two favourite camps on the Thredbo River between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want to be closer to the village. Same river, no water on site. Book ahead."
+            'summary:\n      "A favourite pair of booked camps on the Thredbo River, between Jindabyne and Thredbo. A camping fee at both, the same river, no water. Diggings if the vehicle stays at the tent. Ngarigo if you want the ground closer to the village.",',
+            'summary:\n      "Two of our favourite river camps between Jindabyne and Thredbo. Diggings if you want the car next to the tent. Ngarigo if you want more open grass closer to the village. Same river, no water, and you actually pay to camp.",'
           )
           text = text.replace(
-            "The Thredbo River camps, treated as one choice. Diggings for a vehicle at the tent. Ngarigo for the ground nearer Thredbo. Book either one, and do not turn up hoping a site is spare.",
-            "The Thredbo River camps. Diggings if you want the vehicle beside the tent. Ngarigo if you want the ground closer to the village. Be sure to pre-book."
+            'aoraExperience:\n      "AORA and Dingo Dave count both as a favourite. This entry does not invent a site number or a date. They are the river camps you use when the night should be under the gums rather than in a Jindabyne apartment, and when Thredbo is a short drive up the Alpine Way rather than the place you have to sleep. Diggings is the first turn, about the 19 kilometre mark from Jindabyne, with the vehicle beside the site. Ngarigo is the next one, the turn the park puts at about 23 kilometres along the Alpine Way, closer to the village, with a cleared grassy area the page calls good for a group. The Thredbo Valley Track joins them. A camp board reading, not a park measurement, puts that walk or ride at 4.8 kilometres one way. Carry water for both. Buy wood. Take the rubbish. The camping fee is payable. Do not budget from the line on the park page that says there is no camping fee. Book the site, and buy the park pass as well. We would send a crew that can live without a shower for a night or three. We would not send a dog, a rig that needs a powered pedestal, or anyone who booked a village bed and expected the river to be it.",',
+            'aoraExperience:\n      "Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. You carry your own water, buy wood, and take your rubbish. The camping fee is real — ignore the old “no camping fee” line on the park page. Book the site and get the park pass as well. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed.",'
           )
           text = text.replace(
-            "A crew that wants the river between Jindabyne and Thredbo, with a fire ring and a marked site, and will pay the camping fee on the booking.",
-            "A crew that wants the river between Jindabyne and Thredbo, with a fire ring and a marked site."
+            'verdict:\n      "The Thredbo River camps, treated as one choice. Diggings for a vehicle at the tent. Ngarigo for the ground nearer Thredbo. Book either one, and do not turn up hoping a site is spare.",',
+            'verdict:\n      "Pick the ground that matches how you actually camp. Diggings if the vehicle stays at the tent. Ngarigo if you want more space closer to the village. Book ahead either way.",'
           )
           text = text.replace(
-            "Ngarigo, further up the Alpine Way and closer to Thredbo. The spelling on the park page is Ngarigo, not Ngario.",
-            "Ngarigo, further up the Alpine Way and closer to Thredbo."
+            'bestFor:\n      "A crew that wants the river between Jindabyne and Thredbo, with a fire ring and a marked site, and will pay the camping fee on the booking.",',
+            'bestFor:\n      "A crew that wants the river, a fire ring, and a marked site, and doesn’t mind carrying water and skipping the shower for a night or two.",'
           )
-          text = text.replace("Two NPWS campgrounds, one review. Book the ground you mean", "Two park campgrounds on the same river.")
-          text = text.replace("Payable. Do not use the 'no camping fee' line on the park page", "See NPWS website")
+          text = text.replace(
+            'skipIf:\n      "You need drinking water on site, a hot shower, a dog, or a powered site. Also skip it if the Alpine Way is the plan and you have not checked snow and chains for that day.",',
+            'skipIf:\n      "You need drinking water on site, a hot shower, a dog, or power. Also leave it if you haven’t checked the Alpine Way for snow and chains that day.",'
+          )
 
           p.write_text(text)
-          print("Done")
+          print("Persona A rewrite applied")
           PY
       - uses: actions/setup-node@v4
         with:

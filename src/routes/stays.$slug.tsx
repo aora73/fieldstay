@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { attributeById, categoryById, STAYS, stayBySlug, subsectionById } from "@/data/catalog";
 import { useShortlist } from "@/lib/shortlist";
+import { useState } from "react";
 
 export const Route = createFileRoute("/stays/$slug")({
   component: StayPage,
@@ -11,6 +12,7 @@ function StayPage() {
   const { slug } = Route.useParams();
   const stay = stayBySlug(slug);
   const { has, toggle } = useShortlist();
+  const [shareMsg, setShareMsg] = useState("");
 
   if (!stay) {
     return (
@@ -33,6 +35,23 @@ function StayPage() {
   const sub = subsectionById(stay.subsection);
   const saved = has(stay.slug);
   const others = STAYS.filter((item) => item.slug !== stay.slug);
+
+  async function shareReview() {
+    const url = window.location.href;
+    const text = `${stay.name} — ${stay.verdict}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: stay.name, text, url });
+        setShareMsg("Shared");
+      } else {
+        await navigator.clipboard.writeText(url);
+        setShareMsg("Link copied");
+      }
+    } catch {
+      setShareMsg("Could not share");
+    }
+    setTimeout(() => setShareMsg(""), 2500);
+  }
 
   return (
     <Shell>
@@ -75,6 +94,14 @@ function StayPage() {
           >
             {saved ? "On the shortlist" : "Save to shortlist"}
           </button>
+          <button
+            type="button"
+            onClick={shareReview}
+            className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 text-sm font-medium"
+          >
+            Share
+          </button>
+          {shareMsg ? <span className="text-xs text-muted">{shareMsg}</span> : null}
           <Link
             to="/map"
             search={{ cats: "", stay: stay.slug }}
