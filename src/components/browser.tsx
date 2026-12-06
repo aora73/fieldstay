@@ -45,11 +45,11 @@ export function Browser({
     <div className="grid gap-8 lg:grid-cols-[18rem_1fr]">
       {showFilters ? (
       <form
-        className="flex flex-col gap-5"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-3"
         onSubmit={(event) => event.preventDefault()}
         aria-label="Filter stays"
       >
-        <label className="flex flex-col gap-2 text-sm font-medium">
+        <label className="col-span-2 flex flex-col gap-1.5 text-sm font-medium sm:col-span-3">
           Search
           <input
             value={value.q}
@@ -59,7 +59,7 @@ export function Browser({
           />
         </label>
 
-        <label className="flex flex-col gap-2 text-sm font-medium">
+        <label className="flex flex-col gap-1.5 text-sm font-medium">
           State
           <select
             value={value.state}
@@ -74,7 +74,7 @@ export function Browser({
           </select>
         </label>
 
-        <label className="flex flex-col gap-2 text-sm font-medium">
+        <label className="flex flex-col gap-1.5 text-sm font-medium">
           Sort
           <select
             value={value.sort}
@@ -89,7 +89,7 @@ export function Browser({
         </label>
 
         {subsections && subsections.length > 0 ? (
-          <label className="flex flex-col gap-2 text-sm font-medium">
+          <label className="flex flex-col gap-1.5 text-sm font-medium">
             Subsection
             <select
               value={value.subsection}
@@ -107,7 +107,7 @@ export function Browser({
         ) : null}
 
         {!lockCategory ? (
-          <label className="flex flex-col gap-2 text-sm font-medium">
+          <label className="flex flex-col gap-1.5 text-sm font-medium">
             Category
             <select
               value={value.category}
@@ -123,12 +123,12 @@ export function Browser({
           </label>
         ) : null}
 
-        <div className="flex flex-col gap-4">
+        <div className="col-span-2 flex flex-col gap-3 sm:col-span-3">
           {attributesByGroup().map((group) => {
             const groupIds = group.items.map((a) => a.id);
             const selected = value.attrs.filter((id) => groupIds.includes(id));
             return (
-              <label key={group.group} className="flex flex-col gap-2 text-sm font-medium">
+              <label key={group.group} className="flex flex-col gap-1.5 text-sm font-medium">
                 {group.group}
                 <select
                   multiple
@@ -159,7 +159,7 @@ export function Browser({
         {value.attrs.length > 0 ? (
           <button
             type="button"
-            className="min-h-11 self-start text-sm font-medium text-ember"
+            className="col-span-2 min-h-10 self-start text-sm font-medium text-ember sm:col-span-3"
             onClick={() => onChange({ ...value, attrs: [] })}
           >
             Clear attributes
