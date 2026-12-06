@@ -38,7 +38,7 @@ jobs:
 
           # aoraExperience
           old_aora = 'AORA and Dingo Dave count both as a favourite. This entry does not invent a site number or a date. They are the river camps you use when the night should be under the gums rather than in a Jindabyne apartment, and when Thredbo is a short drive up the Alpine Way rather than the place you have to sleep. Diggings is the first turn, about the 19 kilometre mark from Jindabyne, with the vehicle beside the site. Ngarigo is the next one, the turn the park puts at about 23 kilometres along the Alpine Way, closer to the village, with a cleared grassy area the page calls good for a group. The Thredbo Valley Track joins them. A camp board reading, not a park measurement, puts that walk or ride at 4.8 kilometres one way. Carry water for both. Buy wood. Take the rubbish. The camping fee is payable. Do not budget from the line on the park page that says there is no camping fee. Book the site, and buy the park pass as well. We would send a crew that can live without a shower for a night or three. We would not send a dog, a rig that needs a powered pedestal, or anyone who booked a village bed and expected the river to be it.'
-          new_aora = 'Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. Carry your own water, buy wood, and take your rubbish. Book ahead. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed.'
+          new_aora = 'Both of these are a favourite of ours. Diggings is the first turn off the Alpine Way, about 19 km from Jindabyne, and you can park right beside the site. Ngarigo is the next one, closer to Thredbo, with a bigger open grassy area that works well for a group. The river is the same. Carry your own water, buy wood, and take your rubbish. Book ahead. Fine for a crew that can go a night or two without a shower. Not the place if you need power, a dog, or a proper bed. Check the NPWS website for current fees and booking.'
           text = text.replace(old_aora, new_aora)
 
           # verdict
@@ -61,13 +61,23 @@ jobs:
 
           # practical
           text = text.replace('Two NPWS campgrounds, one review. Book the ground you mean', 'Two park campgrounds on the same river.')
-          text = text.replace("Payable. Do not use the 'no camping fee' line on the park page", "Payment required")
+          text = text.replace("Payable. Do not use the 'no camping fee' line on the park page", "See NPWS website")
 
-          # sources — shorten the first one
+          # priceNote — strip costs
+          old_price = 'Camping fees are payable at both grounds. The campground pages still say there is no camping fee and only a $6 booking fee. That line is wrong. Pay the rate on the booking for the nights you want, and pay the park entry as well. On the Alpine Way that is $17 a vehicle per day outside the winter window, and $29 a vehicle per day from the June long weekend to the October long weekend. Motorcycles are $7 and $12. A booking receipt is not a park pass.'
+          text = text.replace(old_price, 'See the NPWS website for current camping fees and park entry.')
+
+          # sources — shorten
           text = text.replace(
             "Dingo Dave, Australian Offroad Academy, written November 2026: both grounds are a favourite on the Thredbo River, and camping fees are payable. The 'no camping fee' line on the park pages is not the tariff. No invented site, no invented night, and no dollar amount beyond what the booking shows",
             "Dingo Dave, Australian Offroad Academy, November 2026: both grounds are a favourite on the Thredbo River."
           )
+
+          # strip remaining dollar amounts and fee talk in sources if present
+          import re
+          text = re.sub(r'\$[0-9]+[^\n]*', 'See NPWS website', text)
+          text = text.replace("the page still prints a $6 booking fee and no camp fee, which AORA says is wrong", "see NPWS for current fees")
+          text = text.replace("the same stale 'no camp fee' line", "see NPWS for current fees")
 
           p.write_text(text)
           print("Clean rewrite applied")
