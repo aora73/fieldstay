@@ -29,10 +29,14 @@ jobs:
           find src/data -name '*.ts' -exec sed -i 's|"/photos/|"/fieldstay/photos/|g' {} \;
       - name: Build static
         run: npx vite build --config vite.static.config.ts
-      - name: SPA fallback
+      - name: Verify and prepare dist
         run: |
+          ls -la dist/
+          test -f dist/index.html
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
+          echo "=== index.html head ==="
+          head -20 dist/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
