@@ -37,6 +37,10 @@ export function Browser({
     onChange({ ...value, attrs: [...other, ...selected] });
   }
 
+  const hasContradictions =
+    (value.attrs.includes("pets") && value.attrs.includes("no-pets")) ||
+    (value.attrs.includes("campfire") && value.attrs.includes("no-fires"));
+
   return (
     <div className="grid gap-8 lg:grid-cols-[18rem_1fr]">
       {showFilters ? (
@@ -176,9 +180,9 @@ export function Browser({
           <div className="rounded-lg border border-line bg-card p-6">
             <h2 className="font-display text-2xl">Nothing in the ledger matches.</h2>
             <p className="mt-2 max-w-xl text-sm text-muted">
-              A few of these filters contradict each other — pet friendly and no pets, fires and no fires.
-              Loosen one. This first edition reviews four places in full; empty subsections are briefs, not
-              hidden stays.
+              {hasContradictions
+                ? "Some of these filters cancel each other out (for example pet friendly and no pets, or campfires and no campfires). Drop one of the pair."
+                : "No stay in the current ledger has all of these attributes at once. Loosen a filter or clear them and try a smaller set."}
             </p>
           </div>
         ) : (
