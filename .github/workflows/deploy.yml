@@ -20,41 +20,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build with base path
+      - name: Build static
         run: npx vite build --base /fieldstay/
-      - name: Prepare static site root
+      - name: SPA fallback
         run: |
-          mkdir -p site
-          cp -r .vercel/output/static/* site/
-          cd site
-          INDEX_JS=$(ls assets/index-*.js | head -1)
-          CSS=$(ls assets/styles-*.css | head -1)
-          cat > index.html << EOF
-<!DOCTYPE html>
-<html lang="en" class="antialiased">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fieldstay · AORA</title>
-  <link rel="stylesheet" href="/fieldstay/${CSS}">
-  <link rel="icon" href="/fieldstay/favicon.svg">
-  <meta name="theme-color" content="#001838">
-</head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="/fieldstay/${INDEX_JS}"></script>
-</body>
-</html>
-EOF
-          cp index.html 404.html
-          touch .nojekyll
-          echo "=== Site root contents ==="
-          ls -la
-          echo "=== index.html ==="
-          cat index.html
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
 
   deploy:
     needs: build
