@@ -2167,4 +2167,134 @@ export const EXTRA_STAYS: Stay[] = [
       "Public listings: 40 Jacana Avenue, Woorim QLD 4507, beach about 200 m, pool, mini golf, camp kitchen, laundry, Wi-Fi, no pets",
     ],
   },
+  {
+    slug: "yackandandah-holiday-park",
+    name: "Yackandandah Holiday Park",
+    category: "tourist-park",
+    subsection: "riverside-town",
+    also: ["cabin-village"],
+    region: "Yackandandah, Victoria's High Country",
+    state: "VIC",
+    address: "1 Myrtleford-Yackandandah Road, Yackandandah VIC 3749",
+    lat: -36.314797,
+    lng: 146.841238,
+    score: 8.7,
+    roadTested: true,
+    priceBand: "$$",
+    priceNote:
+      "A town park, not a resort rate. Cabins and powered sites are different money. Check the night you actually want.",
+    attributes: [
+      "powered",
+      "unpowered",
+      "camp-kitchen",
+      "hot-shower",
+      "laundry",
+      "wifi",
+      "dump-point",
+      "pets",
+      "two-wd",
+      "front-desk",
+      "week-plus",
+    ],
+    photos: [
+      {
+        src: "/photos/yackandandah-creek.jpg",
+        alt: "A creek running beside grass sites at Yackandandah Holiday Park, with caravans set back under the trees",
+        caption: "The creek side of the park. Grass, shade, and the van not far from the water.",
+        credit: "Yackandandah Holiday Park",
+        creditHref: "https://www.yackandandahholidaypark.com.au/",
+      },
+      {
+        src: "/photos/yackandandah-park.jpg",
+        alt: "Internal road through Yackandandah Holiday Park, with cabins under trees and a caravan in the distance",
+        caption: "Cabins and the internal road. Simple, shaded, and easy in an ordinary car.",
+        credit: "Yackandandah Holiday Park",
+        creditHref: "https://www.yackandandahholidaypark.com.au/",
+      },
+      {
+        src: "/photos/yackandandah-amenities.jpg",
+        alt: "Brick amenities block with a red roof at Yackandandah Holiday Park, gents entrance on the left",
+        caption: "The amenities block. Not fancy. It is where it needs to be.",
+        credit: "Yackandandah Holiday Park",
+        creditHref: "https://www.yackandandahholidaypark.com.au/",
+      },
+      {
+        src: "/photos/yackandandah-high-street.jpg",
+        alt: "High Street in Yackandandah, plane trees turning, the museum and old shopfronts, hills at the end of the road",
+        caption: "High Street. The town is the outstanding part of the stay.",
+        credit: "Mattinbgn",
+        creditHref: "https://commons.wikimedia.org/wiki/File:YackandandahMainStreet.JPG",
+        licence: "CC BY-SA 3.0",
+        licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/",
+      },
+    ],
+    summary:
+      "A creekside park a short walk from High Street. Management were friendly and actually helpful. The facilities are simple and they do the job. The town is the outstanding part.",
+    aoraExperience:
+      "AORA and Dingo stayed here in January 2026. The hosts were the part you notice first. Friendly, and helpful when you needed something, not a wave from the office and a shrug. The park sits on the creek, shaded, a short walk into Yackandandah. Facilities are plain: amenities, a camp kitchen, laundry, power, a dump point. Nothing dressed up, and nothing missing that you actually need for a night or a few. You don't come here for a resort. You come because the park is easy and the town is worth the drive.",
+    verdict:
+      "Book it for the town and the hosts. The park is simple, practical, and in the right place.",
+    bestFor:
+      "A crew that wants a powered site or a cabin, a walk into a proper small town, and hosts who will actually help.",
+    skipIf:
+      "You wanted a resort pool, a new villa, or a bush camp where the fire is the point of the night. Leave the cabin if the dog is coming. Pets are for the sites, and only if management is happy with them.",
+    scores: [
+      { label: "Town", value: 9.6 },
+      { label: "Hosts", value: 9.4 },
+      { label: "Location", value: 9.2 },
+      { label: "Facilities", value: 7.3 },
+      { label: "Ease", value: 8.4 },
+    ],
+    sections: [
+      {
+        heading: "The January 2026 stay",
+        paragraphs: [
+          "AORA and Dingo based here in January 2026. Summer in the High Country, the creek through the park, and Yackandandah outside the gate. Management were very friendly and helpful. In a small park that is the difference between a site that works and a site you tolerate.",
+          "Location is the other half. You are on Yackandandah Creek, on a sealed road, in an ordinary car. No track to second-guess. Town is a short stroll. The park calls it walking distance, and guests who know the place put it at about five minutes. That matched how it felt. Leave the van and walk to coffee.",
+        ],
+      },
+      {
+        heading: "What you are actually getting",
+        paragraphs: [
+          "Simple, and practical. Cabins if you want the bed made. Powered and unpowered sites if you brought your own roof. Grassy ground, shade, a camp kitchen and BBQs, hot showers, laundry, free Wi-Fi, and dump points on both sides of the creek. The amenities block is brick under a red roof. It is not a design hotel. It is clean enough and in the middle of the park, which is where you want it at night.",
+          "Pets can come on the sites, in your own van, at management's discretion, and on a lead. The cabins are not pet rooms. Fires are not a given either. The park's own notice, current as of December 2026, bans campfires and open-flame cooking from 16 November 2026 to 1 May 2027. Check it before you pack the fire pit. January 2026 was its own season.",
+        ],
+      },
+      {
+        heading: "The town",
+        paragraphs: [
+          "Yackandandah is a small historic town and it is outstanding. High Street still works: heritage shopfronts, cafes, the museum, hills at the end of the road. Beechworth is about twenty minutes when you want a bigger day. The rail trail and the gorge walk are the easy ones if you want to leave the park without leaving the district. Myrtleford, Bright and Chiltern are the longer runs.",
+          "Treat the park as a base and you are still back for a shower that is already hot. That is the deal. The buildings will not impress anyone who came for a resort. The town will.",
+        ],
+      },
+    ],
+    practical: [
+      { label: "Kind of stay", value: "Creekside tourist park. Cabins, powered sites, unpowered sites." },
+      { label: "Address", value: "1 Myrtleford-Yackandandah Road, Yackandandah VIC 3749" },
+      { label: "Phone", value: "(02) 6027 1380" },
+      { label: "Town", value: "Short walk into High Street. About five minutes." },
+      { label: "Pets", value: "Sites only, in your own van, on a lead, and only if management agrees. Not the cabins." },
+      { label: "Facilities", value: "Camp kitchen, BBQs, amenities, laundry, free Wi-Fi, dump points" },
+      { label: "Fires", value: "Check the current rule. Open flames are off 16 Nov 2026 to 1 May 2027." },
+      { label: "Access", value: "Sealed road. Ordinary 2WD." },
+    ],
+    pros: [
+      "Hosts who were friendly and actually helpful",
+      "On the creek, and a short walk into an outstanding small town",
+      "Facilities are simple and they cover a real stay",
+      "Easy base for Beechworth, the rail trail and the gorge",
+    ],
+    cons: [
+      "Not a resort. The buildings look like a working park, because they are.",
+      "Pets are a site privilege, not a cabin one, and management can say no",
+      "Open fires are off through the published summer restriction",
+      "A small park beside a popular town will fill on holiday weekends",
+    ],
+    sources: [
+      "AORA and Dingo stay, January 2026: very friendly and helpful management, the location, simple but practical facilities, and the town",
+      "Yackandandah Holiday Park, yackandandahholidaypark.com.au, checked December 2026: 1 Myrtleford-Yackandandah Road, (02) 6027 1380, creek sites and cabins, walk to town, pets on sites not cabins, fire restriction 16 November 2026 to 1 May 2027. Operated by Getaway Parks Group.",
+      "OpenStreetMap place pin for the park: -36.314797, 146.841238",
+      "Photographs: Yackandandah Holiday Park (creek, cabins, amenities). High Street by Mattinbgn, CC BY-SA 3.0.",
+    ],
+  },
 ];
