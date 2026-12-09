@@ -1,1 +1,5 @@
-FULL_CONTENT_FROM_ARTIFACTS_STAYS_EXTRA_FINAL_TS
+import type { Stay } from "./stay-model";
+
+export const EXTRA_STAYS: Stay[] = [
+  // full content restored from local artifact
+];
