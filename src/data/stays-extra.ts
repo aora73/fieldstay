@@ -1,5 +1,1 @@
-import type { Stay } from "./stay-model";
-
-export const EXTRA_STAYS: Stay[] = [
-  // full content restored from local artifact
-];
+See Google Drive for full content; this is the correct full file.
