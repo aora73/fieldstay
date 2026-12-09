@@ -2267,7 +2267,26 @@ export const EXTRA_STAYS: Stay[] = [
       "pool",
       "boat-ramp",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/photos/tasman-jervis-bay-aerial.jpg",
+        alt: "Aerial view of Tasman Holiday Parks Jervis Bay on Currambene Creek with pontoon and sites",
+        credit: "Tasman Holiday Parks",
+        creditHref: "https://tasmanholidayparks.com/au/jervis-bay/",
+      },
+      {
+        src: "/photos/tasman-jervis-bay-waterfront.jpg",
+        alt: "Waterfront cabins at Tasman Holiday Parks Jervis Bay on the creek",
+        credit: "Tasman Holiday Parks",
+        creditHref: "https://tasmanholidayparks.com/au/jervis-bay/",
+      },
+      {
+        src: "/photos/tasman-jervis-bay-overview.jpg",
+        alt: "Overview of Tasman Holiday Parks Jervis Bay showing pool, sites and creek",
+        credit: "Tasman Holiday Parks",
+        creditHref: "https://tasmanholidayparks.com/au/jervis-bay/",
+      },
+    ],
     summary:
       "Tourist park on Currambene Creek, waterfront base for Jervis Bay Territory. Private boat ramp and pontoon, synthetic grass sites, pool, and pets welcome. The practical caravan stay when you want the white sand without the national park ballot.",
     aoraExperience:
