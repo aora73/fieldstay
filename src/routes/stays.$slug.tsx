@@ -34,8 +34,6 @@ function StayPage() {
   const category = categoryById(stay.category);
   const sub = subsectionById(stay.subsection);
   const saved = has(stay.slug);
-  const others = STAYS.filter((item) => item.slug !== stay.slug);
-
   async function shareReview() {
     const url = window.location.href;
     const text = `${stay.name} — ${stay.verdict}`;
@@ -310,23 +308,6 @@ function StayPage() {
           </ul>
         </section>
 
-        <section className="mt-10">
-          <h2 className="font-display text-2xl">The other three</h2>
-          <ul className="mt-3 flex flex-col gap-2">
-            {others.map((item) => (
-              <li key={item.slug}>
-                <Link
-                  to="/stays/$slug"
-                  params={{ slug: item.slug }}
-                  className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-line bg-card px-4 py-3 text-sm"
-                >
-                  <span>{item.name}</span>
-                  <span className="tabular-nums text-muted">{item.score.toFixed(1)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
       </article>
     </Shell>
   );
