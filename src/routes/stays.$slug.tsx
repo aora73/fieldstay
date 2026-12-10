@@ -71,16 +71,26 @@ function StayPage() {
         {stay.aka ? <p className="mt-2 text-lg text-muted">Also known as {stay.aka}</p> : null}
         <p className="mt-2 text-muted">{stay.address}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <p className="font-display text-4xl tabular-nums">{stay.score.toFixed(1)}</p>
+          {stay.scoreNotConfirmed ? (
+            <p className="font-display text-2xl">Not confirmed</p>
+          ) : (
+            <p className="font-display text-4xl tabular-nums">{stay.score.toFixed(1)}</p>
+          )}
           <p className="text-sm text-muted">
             <Link to="/about" hash="australian-offroad-academy" className="font-medium text-ember underline">
               AORA
             </Link>{" "}
-            score out of 10 · set by{" "}
-            <Link to="/about" hash="dingo-dave" className="font-medium text-ember underline">
-              Dingo Dave
-            </Link>{" "}
-            · {stay.priceBand}
+            {stay.scoreNotConfirmed ? (
+              <>score · {stay.priceBand}</>
+            ) : (
+              <>
+                score out of 10 · set by{" "}
+                <Link to="/about" hash="dingo-dave" className="font-medium text-ember underline">
+                  Dingo Dave
+                </Link>{" "}
+                · {stay.priceBand}
+              </>
+            )}
           </p>
           <button
             type="button"

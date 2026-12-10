@@ -227,6 +227,8 @@ export type Stay = {
   score: number;
   /** False only when no AORA crew has slept here. The page then says the number is a desk reading. */
   roadTested?: boolean;
+  /** True when no AORA score has been set. The ledger then shows “Not confirmed” instead of a number. */
+  scoreNotConfirmed?: boolean;
   priceBand: "$" | "$$" | "$$$";
   priceNote: string;
   attributes: AttributeId[];

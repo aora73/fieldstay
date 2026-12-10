@@ -2345,4 +2345,136 @@ export const EXTRA_STAYS: Stay[] = [
       "Park coordinates approximate: -35.02315, 150.66077",
     ],
   },
+
+  {
+    slug: "green-patch",
+    name: "Green Patch campground",
+    aka: "Greenpatch Camping Area",
+    category: "camping",
+    subsection: "beach-bush",
+    also: ["swim-camp"],
+    region: "Booderee National Park, Jervis Bay Territory",
+    state: "NSW",
+    address: "Green Patch campground, Booderee National Park, Jervis Bay NSW 2540",
+    lat: -35.137894,
+    lng: 150.721755,
+    score: 0,
+    scoreNotConfirmed: true,
+    roadTested: false,
+    priceBand: "$$",
+    priceNote:
+      "Campsite fee per site, per night. Standard (up to 5 people): $100 peak, $70 shoulder, $35 off-peak. Large (up to 10): $180 peak, $140 shoulder, $70 off-peak. Your camping fee already includes the park pass use fee. Extra fees apply for people or equipment over the site limits, so count awnings, annexes, gazebos, trailers and boats.",
+    attributes: [
+      "unpowered",
+      "beach",
+      "bush",
+      "natural-swim",
+      "hot-shower",
+      "campfire",
+      "kids",
+      "no-pets",
+    ],
+    photos: [],
+    summary:
+      "A family bush camp in Booderee National Park, next to the sheltered Green Patch beach and lagoon, with kangaroos around camp. Unpowered, no generators, no dogs. Caravans only on drive-in sites, and only up to 4.5 m.",
+    aoraExperience:
+      "AORA has not logged a night at Green Patch, and the Jervis Bay Territory fact sheet does not give it a score. So this entry carries no AORA score. It is marked not confirmed. What the fact sheet does say is specific. Green Patch is the family campground in Booderee, beside the sheltered beach and lagoon the park calls a very safe beach. Sites are unpowered and generators are not permitted anywhere in the camping areas. No pets, other than assistance animals. Caravans are allowed on drive-in sites that fit the equipment limits, and a large drive-in site takes a caravan up to 4.5 m long. That is shorter than many family caravans, so ring the Visitor Centre on 1800 357 823 before you book if your van is longer. Weekend sites are generally booked out up to a month ahead from October to May. For bikes, stick to fire trails and formed roads only.",
+    verdict:
+      "The bush-camp night inside Booderee for a couple or young family with a caravan up to 4.5 m and mountain bikes, travelling without a dog. Book early, and check the van fits the site before you pay.",
+    bestFor:
+      "Couples and young families with a caravan up to 4.5 m, or tents, who want a sheltered family beach and lagoon beside camp, kangaroos around the sites, and fire-trail riding, and who can do without power and a dog.",
+    skipIf:
+      "Your caravan is longer than 4.5 m, you need a powered site or a generator, you are travelling with a dog, or you want a weekend from October to May and have not booked about a month ahead.",
+    scores: [],
+    sections: [
+      {
+        heading: "The camp beside the beach and lagoon",
+        paragraphs: [
+          "Green Patch campground is in Booderee National Park, in the Jervis Bay Territory on the NSW South Coast. The park describes it as close to Green Patch beach and the picturesque lagoon, surrounded by trees and bushland, with discrete campsites ideal for families and small groups. The fact sheet calls it the family campground: next to the sheltered Green Patch beach and lagoon, with kangaroos around camp.",
+          "Sites come in standard (up to 5 people) and large (up to 10), and as drive-in or walk-in. Walk-in sites are for tents. Amenities are fresh water, public toilets, hot-water showers and sheltered barbecues, plus tables and seating and a large day-use area. There is no power.",
+        ],
+      },
+      {
+        heading: "Caravans and the 4.5 m limit",
+        paragraphs: [
+          "Caravans are allowed at Green Patch on drive-in sites that fit the equipment limits. A standard drive-in site takes one car and one tent or one small campervan. A large drive-in site takes two cars and one tent plus one caravan up to 4.5 m long, or one large campervan. That is shorter than many family caravans. No maximum road or vehicle length is published for the approach roads; the limits that matter are the campsite equipment limits. Call the Visitor Centre on 1800 357 823 before you book if your van is longer than 4.5 m.",
+          "Extra fees apply for people or equipment over the site limits, so count awnings, annexes, gazebos, trailers and boats. Trailers and boats count as vehicles. Sites are allocated according to tent or caravan size and the number of vehicles in the booking.",
+        ],
+      },
+      {
+        heading: "Booking, fees and the park pass",
+        paragraphs: [
+          "Camping is by online booking only. Sites are allocated automatically on a first-come, first-served basis; you choose the site type, not a numbered pitch. Check-out is 12 noon. Refunds need at least 14 days’ notice, by email to booderee.mail@dcceew.gov.au. Weekend sites at Green Patch and Bristol Point are generally booked out up to a month ahead from October to May.",
+          "Campsite fees per site, per night: standard $100 peak, $70 shoulder, $35 off-peak; large $180 peak, $140 shoulder, $70 off-peak. Peak is spring, summer and autumn NSW school holidays, Easter, and Fridays and Saturdays from October to the end of April. Shoulder is Sundays to Thursdays from October to April, unless peak. Off-peak is all nights between the autumn and spring school holidays.",
+          "You need a park pass to enter Booderee by vehicle: $20 per vehicle per day, $10 concession, $80 for one year and $110 for two years. Your camping fee already includes the park pass use fee, and visitors staying on a booked campsite can go straight to the campground. Walkers and cyclists enter free.",
+        ],
+      },
+      {
+        heading: "Power, fires, dogs and bikes",
+        paragraphs: [
+          "All Booderee campsites are unpowered and generators are not permitted anywhere in the camping areas. Bring solar and a gas barbecue. Fires only in the fireplaces provided, using the firewood supplied. Gas appliances are fine on a campsite, but all fires, including gas, are prohibited on total fire ban days. Parks Australia also recommends bringing your own personal gas barbecue, as the sites can get very busy.",
+          "No pets or domestic animals are allowed anywhere in Booderee National Park. Assistance animals are the exception.",
+          "For mountain bikes, Parks Australia says cyclists are welcome and enter free, but asks riders to stick to fire trails and formed roads only. Do not take bikes onto narrow walking tracks, beach tracks, boardwalks or areas signposted for walkers only. The park does not publish an official mountain-bike trail map. Community listings such as Trailforks are not official and not verified, so ask the Visitor Centre which trails are open to bikes.",
+        ],
+      },
+      {
+        heading: "Not confirmed, and worth knowing",
+        paragraphs: [
+          "Dump point and water fill: the official camping pages list fresh water at Green Patch but do not mention a caravan dump point or a tank-fill. Not confirmed. Ask the Visitor Centre, and plan to empty your cassette or tanks at a public dump point before you arrive.",
+          "Green Patch beach is unpatrolled, like all of Booderee’s beaches. Keep children within arm’s reach in or near the water. Parks Australia warns there is very limited mobile and internet coverage in the park, so download maps, bookings and your park pass before you arrive. Inside the park you do not need a 4WD, but take extra care on Stony Creek Road and Ellmoos Road, which are unsealed.",
+        ],
+      },
+    ],
+    comparison: {
+      caption:
+        "Campsite fees per site, per night, from the AORA Jervis Bay Territory fact sheet (Parks Australia figures, as at 10 December 2026).",
+      columns: ["Standard (up to 5)", "Large (up to 10)"],
+      rows: [
+        { label: "Peak", cells: ["$100", "$180"] },
+        { label: "Shoulder", cells: ["$70", "$140"] },
+        { label: "Off-peak", cells: ["$35", "$70"] },
+        {
+          label: "Drive-in equipment",
+          cells: [
+            "One car and one tent or one small campervan",
+            "Two cars and one tent plus one caravan up to 4.5 m, or one large campervan",
+          ],
+        },
+      ],
+    },
+    practical: [
+      { label: "Kind of stay", value: "Booderee National Park campground. Standard or large sites, drive-in or walk-in" },
+      { label: "Book", value: "Online only. Site type, not a numbered pitch. Out by 12 noon. Refunds need 14 days’ notice" },
+      { label: "Book ahead", value: "Weekend sites generally booked out up to a month ahead, October to May" },
+      { label: "Site fee", value: "Standard $100 / $70 / $35. Large $180 / $140 / $70. Peak / shoulder / off-peak, per night" },
+      { label: "Park pass", value: "$20 a vehicle a day, $80 a year, $110 two years. Included in the camping fee" },
+      { label: "Caravans", value: "Drive-in sites only. Large drive-in site: caravan up to 4.5 m. Ring 1800 357 823 if longer" },
+      { label: "Power", value: "None. No generators anywhere in the camping areas" },
+      { label: "Facilities", value: "Fresh water, public toilets, hot-water showers, sheltered barbecues, large day-use area" },
+      { label: "Dump point", value: "Not confirmed. Empty cassette or tanks at a public dump point before you arrive" },
+      { label: "Fires", value: "Only in the fireplaces provided, with the firewood supplied. None of any kind on total fire ban days" },
+      { label: "Pets", value: "No. Assistance animals excepted" },
+      { label: "Bikes", value: "Fire trails and formed roads only" },
+      { label: "Phone", value: "Visitor Centre 1800 357 823 · booderee.mail@dcceew.gov.au" },
+      { label: "AORA score", value: "Not confirmed. No academy night logged and no score in the fact sheet" },
+    ],
+    pros: [
+      "Next to the sheltered Green Patch beach and lagoon, a family favourite",
+      "Kangaroos around camp, and bush around the sites",
+      "Hot-water showers, fresh water, toilets and sheltered barbecues",
+      "Fire-trail riding from camp, and bikes enter the park free",
+    ],
+    cons: [
+      "Caravans only up to 4.5 m, and only on drive-in sites",
+      "No power and no generators",
+      "No dogs",
+      "Weekend sites booked out up to a month ahead from October to May",
+      "Dump point and water fill not confirmed. Very limited mobile coverage",
+    ],
+    sources: [
+      "AORA & Dingo Dave, Jervis Bay Territory Visitor Fact Sheet (HTML edition, aora73.github.io/aora-shelf/jervis-bay-territory.html), information as at 10 December 2026: Green Patch camping table, site fees, equipment limits, park pass, booking, dump point not confirmed, fires, no pets, bikes on fire trails and formed roads only, phone coverage",
+      "Parks Australia, Green Patch camping page (booderee.gov.au/camping/green-patch/): beach and lagoon setting, standard and large, drive-in and walk-in sites, amenities, weekend booking ahead October to May, sites allocated by tent or caravan size and vehicles, bring your own gas barbecue, no open fires outside designated fire pits",
+      "OpenStreetMap way 752858580, “Greenpatch Camping Area” (tourism=camp_site): polygon centroid -35.137894, 150.721755, used as the map pin",
+    ],
+  },
 ];

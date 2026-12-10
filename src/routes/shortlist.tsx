@@ -8,7 +8,14 @@ export const Route = createFileRoute("/shortlist")({
 });
 
 const ROWS = [
-  { label: "Score", value: (slug: string) => stayBySlug(slug)?.score.toFixed(1) ?? "—" },
+  {
+    label: "Score",
+    value: (slug: string) => {
+      const stay = stayBySlug(slug);
+      if (!stay) return "—";
+      return stay.scoreNotConfirmed ? "Not confirmed" : stay.score.toFixed(1);
+    },
+  },
   { label: "Where", value: (slug: string) => stayBySlug(slug)?.region ?? "—" },
   { label: "Kind", value: (slug: string) => stayBySlug(slug)?.category ?? "—" },
   { label: "Price band", value: (slug: string) => stayBySlug(slug)?.priceBand ?? "—" },
@@ -78,10 +85,18 @@ function ShortlistPage() {
                   <Link
                     to="/about"
                     hash="dingo-dave"
-                    aria-label={`AORA score ${stay.score.toFixed(1)}. Read Dingo Dave.`}
-                    className="font-display text-2xl tabular-nums hover:text-ember"
+                    aria-label={
+                      stay.scoreNotConfirmed
+                        ? "AORA score not confirmed. Read Dingo Dave."
+                        : `AORA score ${stay.score.toFixed(1)}. Read Dingo Dave.`
+                    }
+                    className={
+                      stay.scoreNotConfirmed
+                        ? "text-sm font-medium hover:text-ember"
+                        : "font-display text-2xl tabular-nums hover:text-ember"
+                    }
                   >
-                    {stay.score.toFixed(1)}
+                    {stay.scoreNotConfirmed ? "Not confirmed" : stay.score.toFixed(1)}
                   </Link>
                 </div>
                 <button
