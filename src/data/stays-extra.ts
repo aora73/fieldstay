@@ -2527,28 +2527,59 @@ export const EXTRA_STAYS: Stay[] = [
       },
     ],
     summary:
-      "Four self-contained heritage-style cottages on 30 acres of bushland beside Quart Pot Creek, a few minutes from Stanthorpe. AORA and Dingo Dave stayed here and loved it.",
+      "Four self-contained heritage-style cottages on 30 acres of bushland beside Quart Pot Creek, a few minutes from Stanthorpe. AORA and Dingo Dave stayed in Forget Me Not Cottage and loved it.",
     aoraExperience:
-      "AORA and Dingo Dave have stayed at Diamondvale Estate and loved it. It is a quiet cottage stay on the creek, close to town and the Granite Belt wineries.",
+      "AORA and Dingo Dave stayed in Forget Me Not Cottage, the one-bedroom cottage for two, and brought the mountain bikes on the back of the 4WD. The photos from the stay are the stay itself: the wood fire burning in the cottage with firewood stacked beside it, a platter and two glasses on the timber table looking out over Quart Pot Creek, and autumn leaves across the grounds. It is a quiet bush stay on the creek, a few minutes from Stanthorpe, and we loved it. That is where the 9.4 comes from.",
     verdict:
-      "A cottage stay we loved, with bush, the creek and wood fires, and Stanthorpe just down the road.",
+      "A cottage stay we loved. Bush, the creek, a wood fire and a platter on the deck, with Stanthorpe and the Granite Belt wineries a few minutes down the road.",
     bestFor:
-      "Couples, and families or friends in a two-bedroom cottage, who want a quiet bush stay near Stanthorpe.",
+      "Couples who want a quiet bush cottage near Stanthorpe, families or friends in a two-bedroom cottage, and anyone touring the Granite Belt wineries or riding the local mountain bike trails.",
     skipIf:
-      "You are travelling with a dog or a caravan, or you need a motel in the middle of town.",
-    scores: [],
+      "You are travelling with a dog or a caravan, you want daily housekeeping and meals laid on, or you need a motel in the middle of town.",
+    scores: [
+      { label: "Setting", value: 9.8 },
+      { label: "Cottage comfort", value: 9.5 },
+      { label: "Fires & grounds", value: 9.4 },
+      { label: "Location", value: 9.3 },
+      { label: "Value", value: 9.0 },
+    ],
     sections: [
       {
-        heading: "The cottages",
+        heading: "The stay, without the brochure",
         paragraphs: [
-          "There are four cottages. Camelia and Forget Me Not have one bedroom and sleep two. Coolibah and Tea Tree have two bedrooms and sleep up to five, with an extra single bed in the living area.",
+          "Diamondvale Estate, also known as Diamondvale Cottages, is four self-contained heritage-style cottages on 30 acres of bushland on the banks of Quart Pot Creek. It is 2.6 km from the Stanthorpe post office, including the 600 m driveway, which the owners put at under three minutes by car. The heritage trail follows the creek from the property into town, so you can leave the car behind. You get bush, kangaroos and a creek, with the town and the Granite Belt wineries close by.",
+          "There is history on the grounds. The homestead was moved here in four pieces from Amosfield, in New South Wales, in 1986, and Camelia Cottage is the old railway siding that came with it. The name comes from diamonds found in Kettle Swamp and Quart Pot Creeks, and the estate says you can still pan in the creek, where you are more likely to find tin. David and Rachael bought the property in 2021 and live on site. The estate describes itself as a certified Quality Tourism Business and 4.5-star rated, and says it was named Best Accommodation and Business of the Year in the 2024 Granite Belt Business Excellence Awards.",
         ],
       },
       {
-        heading: "Around the estate",
+        heading: "What the cottages actually give you",
         paragraphs: [
-          "Pioneer Hut, on the bank of Quart Pot Creek, is the shared gathering space, with a large open fireplace, a BBQ and an outdoor firepit. The Humble Hut in the Eastern Garden has an outdoor bath and a firepit.",
-          "The heritage trail follows the creek into town.",
+          "There are four cottages. Camelia and Forget Me Not have one bedroom and sleep two, with a queen bed in Camelia and a king in Forget Me Not. Coolibah and Tea Tree have two bedrooms, each with a king bed and its own ensuite and balcony, and sleep up to five with an extra single bed in the living area. In both two-bedroom cottages the bedrooms sit at opposite ends, with the living area and kitchen in between. Every cottage has a self-contained kitchen, a private veranda or balcony and a slow-combustion wood fireplace.",
+          "AORA and Dingo Dave stayed in Forget Me Not Cottage. It faces north and is set up for couples, with a balcony for watching the wildlife and a wood fire inside. The fire in our photo is burning well, with split wood stacked beside it. Firewood is supplied from April to October: the fire is laid ready to light on arrival, with ironbark, kindling and fire starters. From November to March, firewood is not included.",
+          "The rate includes T2 tea, a coffee pod machine and milk frother, pantry basics, local Washpool toiletries, candles, books, board games and a DVD collection, plus free Wi-Fi. It is a self-contained stay, so there is no daily housekeeping and no meals. If you stay more than four days, fresh towels are provided.",
+        ],
+      },
+      {
+        heading: "Fires, Pioneer Hut and the Humble Hut",
+        paragraphs: [
+          "Pioneer Hut, on the bank of Quart Pot Creek, is the shared gathering space. It has a large open fireplace that guests can use all year, a BBQ with cooking utensils, an undercover area and an outdoor firepit by the creek. Guests are asked to keep quiet from 10pm, with no amplified music. For a group, the whole property can be booked for exclusive use, with Pioneer Hut as the meeting place.",
+          "The Humble Hut, in the Eastern Garden, is built mostly from recycled materials and has a deep outdoor bath beside a firepit, under festoon lights. The Eastern Garden also has newly planted vines. Coolibah Cottage has its own private outdoor firepit.",
+          "Extras can be ordered with the booking: a grazing platter with local wine, a breakfast box left in the cottage fridge, a picnic, or Devonshire tea on the homestead veranda. Our platter on the timber table, looking out over the creek and the gums, is the kind of afternoon this place is built for.",
+        ],
+      },
+      {
+        heading: "Into town, and out to the parks and wineries",
+        paragraphs: [
+          "The heritage trail follows Quart Pot Creek into the centre of Stanthorpe, past granite boulders and the historic Red Bridge. The estate calls it an easy walk and, in one of its packages, puts it at about 30 minutes. It is a good way to reach a coffee in town without the car.",
+          "The Granite Belt has more than 50 wineries, along with distilleries, cideries and farm-gate producers. The estate offers tours in its 1960 Morris Minor, picked up from the cottage door. Girraween National Park, the closest of the parks, is about 40 km south of Stanthorpe, with granite formations, a freshwater swimming hole and the climb up the Pyramid. Bald Rock, Boonoo Boonoo and Sundown are the other parks the estate points guests to.",
+          "We brought the mountain bikes. The Mt Marlay mountain bike trails are about 1.5 km from Stanthorpe's main street, with trails from beginner to experienced, and there is more riding in Passchendaele and Broadwater state forests. There is no EV charging on site. Fast chargers are in the Stanthorpe CBD.",
+        ],
+      },
+      {
+        heading: "Who should book it",
+        paragraphs: [
+          "Book it for a couple who want a quiet cottage, a wood fire and the creek, and who are happy to be a few minutes from town rather than in it. The two-bedroom cottages suit a family or two couples. It works well as a base for the wineries, the parks and the bike trails, and autumn, when the leaves turn across the grounds, is a lovely time to be here.",
+          "Leave it if you have a dog. No pets are allowed, to protect the wildlife and the resident chickens and horses. Caravans and camping are not allowed. There is a minimum stay of three nights over long weekends. All payments are non-refundable, though a booking can be moved once, within 12 months, if the change is made at least 30 days before arrival. Check-in is from 2pm and check-out is by 10am.",
         ],
       },
     ],
@@ -2563,31 +2594,42 @@ export const EXTRA_STAYS: Stay[] = [
       ],
     },
     practical: [
-      { label: "Kind of stay", value: "Four self-contained cottages. No caravans or camping" },
+      { label: "Kind of stay", value: "Four self-contained cottages on 30 acres. No caravans or camping" },
+      { label: "Sleeping", value: "Two one-bedroom cottages for 2. Two two-bedroom cottages for up to 5" },
       { label: "Check-in", value: "From 2pm. Out by 10am" },
-      { label: "Fires", value: "Wood fireplaces in every cottage. Firewood supplied April to October" },
-      { label: "Included", value: "Wi-Fi, tea and coffee, BBQ and Pioneer Hut, outdoor bath at the Humble Hut" },
+      { label: "Fires", value: "Wood fireplaces in every cottage. Firewood supplied April to October. Pioneer Hut fire all year" },
+      { label: "Included", value: "Wi-Fi, tea and coffee, pantry basics, BBQ and Pioneer Hut, outdoor bath at the Humble Hut" },
+      { label: "Extras", value: "Grazing platters, breakfast boxes, picnics and Devonshire tea, ordered with the booking" },
+      { label: "Housekeeping", value: "Self-contained. No daily housekeeping or meals. Fresh towels on stays over 4 days" },
       { label: "Pets", value: "No pets" },
       { label: "Minimum stay", value: "3 nights over long weekends" },
+      { label: "Cancellation", value: "Payments are non-refundable. A booking can be moved once, at least 30 days before arrival" },
+      { label: "EV charging", value: "None on site. Fast chargers in the Stanthorpe CBD" },
       { label: "Book", value: "diamondvalecottages.com.au · (07) 4681 3367 · stay@diamondvaleestate.com.au" },
       { label: "Location", value: "2.6 km from the Stanthorpe post office, including the 600 m driveway" },
     ],
     pros: [
-      "AORA and Dingo Dave stayed and loved it",
-      "Peaceful bushland and creek, yet close to town",
-      "Wood fireplaces in every cottage",
+      "AORA and Dingo Dave stayed in Forget Me Not Cottage and loved it",
+      "Peaceful bushland and creek, yet only a few minutes from town",
+      "Wood fireplaces in every cottage, with firewood supplied April to October",
       "Owners David and Rachael live on the property",
+      "Heritage trail along the creek into Stanthorpe",
     ],
     cons: [
       "No pets",
       "No caravans or camping",
       "Payments are non-refundable, though a booking can be moved once",
+      "Self-contained, so no daily housekeeping or meals",
+      "No EV charging on site",
     ],
     sources: [
-      "Diamondvale Estate website (diamondvalecottages.com.au): cottages, FAQs, terms and conditions, contact, Pioneer Hut and Humble Hut pages, via the Internet Archive copy of November 2025",
+      "Diamondvale Estate website (diamondvalecottages.com.au): cottages, FAQs, terms and conditions, contact, Pioneer Hut, Humble Hut, See and Do, national parks, wine and food, seasons and extras pages, via the Internet Archive copy of November 2025",
       "Queensland Country and Book Australia listings: 26 Diamondvale Road, Stanthorpe QLD 4380, from $295 a night, check-in 2pm, check-out 10am, checked December 2026",
       "Google Maps pin for the property’s own map link on its contact page: -28.6656989, 151.949355",
-      "Dave Darmody, December 2026: AORA and Dingo have stayed here and loved it",
+      "Wikipedia, Girraween National Park: about 40 km south of Stanthorpe",
+      "Southern Downs and Granite Belt visitor site: Mt Marlay mountain bike trails, about 1.5 km from Stanthorpe’s main street",
+      "Dave Darmody, December 2026: AORA and Dingo stayed in Forget Me Not Cottage and loved it. AORA score 9.4",
+      "AORA photographs from the stay: entrance sign, platter on the timber table over the creek, wood fire in the cottage, autumn leaves across the grounds, mountain bikes outside Forget Me Not Cottage",
     ],
   },
 ];
