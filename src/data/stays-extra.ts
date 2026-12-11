@@ -2482,8 +2482,7 @@ export const EXTRA_STAYS: Stay[] = [
     address: "26 Diamondvale Road, Stanthorpe QLD 4380",
     lat: -28.6656989,
     lng: 151.949355,
-    score: 0,
-    noScore: true,
+    score: 9.4,
     priceBand: "$$$",
     priceNote:
       "Tourism listings show cottages from about $295 a night. Rates change with the season, so check the booking page.",
