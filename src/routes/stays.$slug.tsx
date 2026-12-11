@@ -71,27 +71,21 @@ function StayPage() {
         {stay.aka ? <p className="mt-2 text-lg text-muted">Also known as {stay.aka}</p> : null}
         <p className="mt-2 text-muted">{stay.address}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          {stay.scoreNotConfirmed ? (
-            <p className="font-display text-2xl">Not confirmed</p>
-          ) : (
-            <p className="font-display text-4xl tabular-nums">{stay.score.toFixed(1)}</p>
-          )}
-          <p className="text-sm text-muted">
-            <Link to="/about" hash="australian-offroad-academy" className="font-medium text-ember underline">
-              AORA
-            </Link>{" "}
-            {stay.scoreNotConfirmed ? (
-              <>score · {stay.priceBand}</>
-            ) : (
-              <>
+          {stay.noScore ? null : (
+            <>
+              <p className="font-display text-4xl tabular-nums">{stay.score.toFixed(1)}</p>
+              <p className="text-sm text-muted">
+                <Link to="/about" hash="australian-offroad-academy" className="font-medium text-ember underline">
+                  AORA
+                </Link>{" "}
                 score out of 10 · set by{" "}
                 <Link to="/about" hash="dingo-dave" className="font-medium text-ember underline">
                   Dingo Dave
                 </Link>{" "}
                 · {stay.priceBand}
-              </>
-            )}
-          </p>
+              </p>
+            </>
+          )}
           <button
             type="button"
             onClick={() => toggle(stay.slug)}
@@ -168,6 +162,8 @@ function StayPage() {
         </div>
 
         <section className="mt-8">
+          {stay.noScore ? null : (
+          <>
           <h2 className="font-display text-2xl">How the score is reached</h2>
           <h3 className="mt-4 font-display text-xl">
             {stay.roadTested === false ? (
@@ -186,12 +182,16 @@ function StayPage() {
               </>
             )}
           </h3>
+          </>
+          )}
           <p className="mt-2 text-base leading-relaxed">{stay.aoraExperience}</p>
+          {stay.noScore ? null : (
           <p className="mt-2 text-xs">
             <Link to="/numbers" className="font-medium text-ember underline">
               How a score is made
             </Link>
           </p>
+          )}
           <ul className="mt-4 flex flex-col gap-3">
             {stay.scores.map((row) => (
               <li key={row.label} className="grid grid-cols-[8rem_1fr_2.5rem] items-center gap-3 text-sm">

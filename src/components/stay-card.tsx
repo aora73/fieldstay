@@ -24,15 +24,10 @@ export function StayCard({ stay }: { stay: Stay }) {
           <p className="text-sm text-muted">
             {category?.label} · {sub?.label}
           </p>
+          {stay.noScore ? null : (
           <div className="text-right">
-            <p
-              className={
-                stay.scoreNotConfirmed
-                  ? "text-sm font-medium leading-none text-ink"
-                  : "font-display text-2xl tabular-nums leading-none text-ink"
-              }
-            >
-              {stay.scoreNotConfirmed ? "Not confirmed" : stay.score.toFixed(1)}
+            <p className="font-display text-2xl tabular-nums leading-none text-ink">
+              {stay.score.toFixed(1)}
             </p>
             <Link
               to="/about"
@@ -42,6 +37,7 @@ export function StayCard({ stay }: { stay: Stay }) {
               AORA score
             </Link>
           </div>
+          )}
         </div>
         <div>
           <h2 className="font-display text-2xl leading-tight">
