@@ -2494,7 +2494,38 @@ export const EXTRA_STAYS: Stay[] = [
       "kids",
       "no-pets",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/photos/diamondvale-estate-sign.svg",
+        alt: "Blue entrance sign reading Diamondvale Estate circa 1907, Stanthorpe's Finest Cottages, with gum trees behind",
+        caption: "The entrance sign at Diamondvale Estate.",
+        credit: "AORA",
+      },
+      {
+        src: "/photos/diamondvale-estate-creek.svg",
+        alt: "Platter of cheese, crackers and dips with two glasses on a timber table overlooking Quart Pot Creek and the gums",
+        caption: "A platter on the timber table, looking out over the creek.",
+        credit: "AORA",
+      },
+      {
+        src: "/photos/diamondvale-estate-fireplace.svg",
+        alt: "Wood fire burning in a black fireplace inside a cottage, with stacked firewood beside it",
+        caption: "The wood fire inside the cottage.",
+        credit: "AORA",
+      },
+      {
+        src: "/photos/diamondvale-estate-autumn.svg",
+        alt: "Autumn leaves across the grounds at Diamondvale Estate, with a timber bench, a person walking and a cottage in the background",
+        caption: "Autumn leaves across the grounds.",
+        credit: "AORA",
+      },
+      {
+        src: "/photos/diamondvale-estate-forget-me-not.svg",
+        alt: "Mountain bikes on a rack on the back of a 4WD parked outside Forget Me Not Cottage",
+        caption: "Bikes on the 4WD outside Forget Me Not Cottage.",
+        credit: "AORA",
+      },
+    ],
     summary:
       "Four self-contained heritage-style cottages on 30 acres of bushland beside Quart Pot Creek, a few minutes from Stanthorpe. AORA and Dingo Dave stayed here and loved it.",
     aoraExperience:
