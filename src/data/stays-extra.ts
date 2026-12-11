@@ -2469,4 +2469,95 @@ export const EXTRA_STAYS: Stay[] = [
       "OpenStreetMap way 752858580, “Greenpatch Camping Area” (tourism=camp_site): polygon centroid -35.137894, 150.721755, used as the map pin",
     ],
   },
+
+  {
+    slug: "diamondvale-estate",
+    name: "Diamondvale Estate",
+    aka: "Diamondvale Cottages",
+    category: "tourist-park",
+    subsection: "cabin-village",
+    also: [],
+    region: "Stanthorpe, Granite Belt",
+    state: "QLD",
+    address: "26 Diamondvale Road, Stanthorpe QLD 4380",
+    lat: -28.6656989,
+    lng: 151.949355,
+    score: 0,
+    noScore: true,
+    priceBand: "$$$",
+    priceNote:
+      "Tourism listings show cottages from about $295 a night. Rates change with the season, so check the booking page.",
+    attributes: [
+      "kitchen",
+      "wifi",
+      "bush",
+      "campfire",
+      "kids",
+      "no-pets",
+    ],
+    photos: [],
+    summary:
+      "Four self-contained heritage-style cottages on 30 acres of bushland beside Quart Pot Creek, a few minutes from Stanthorpe. AORA and Dingo Dave stayed here and loved it.",
+    aoraExperience:
+      "AORA and Dingo Dave have stayed at Diamondvale Estate and loved it. It is a quiet cottage stay on the creek, close to town and the Granite Belt wineries.",
+    verdict:
+      "A cottage stay we loved, with bush, the creek and wood fires, and Stanthorpe just down the road.",
+    bestFor:
+      "Couples, and families or friends in a two-bedroom cottage, who want a quiet bush stay near Stanthorpe.",
+    skipIf:
+      "You are travelling with a dog or a caravan, or you need a motel in the middle of town.",
+    scores: [],
+    sections: [
+      {
+        heading: "The cottages",
+        paragraphs: [
+          "There are four cottages. Camelia and Forget Me Not have one bedroom and sleep two. Coolibah and Tea Tree have two bedrooms and sleep up to five, with an extra single bed in the living area.",
+        ],
+      },
+      {
+        heading: "Around the estate",
+        paragraphs: [
+          "Pioneer Hut, on the bank of Quart Pot Creek, is the shared gathering space, with a large open fireplace, a BBQ and an outdoor firepit. The Humble Hut in the Eastern Garden has an outdoor bath and a firepit.",
+          "The heritage trail follows the creek into town.",
+        ],
+      },
+    ],
+    comparison: {
+      caption: "Cottages at Diamondvale Estate, from the property website.",
+      columns: ["Bedrooms", "Sleeps"],
+      rows: [
+        { label: "Camelia Cottage", cells: ["One, queen bed", "2"] },
+        { label: "Forget Me Not Cottage", cells: ["One, king bed", "2"] },
+        { label: "Coolibah Cottage", cells: ["Two, king beds", "Up to 5"] },
+        { label: "Tea Tree Cottage", cells: ["Two, king beds", "Up to 5"] },
+      ],
+    },
+    practical: [
+      { label: "Kind of stay", value: "Four self-contained cottages. No caravans or camping" },
+      { label: "Check-in", value: "From 2pm. Out by 10am" },
+      { label: "Fires", value: "Wood fireplaces in every cottage. Firewood supplied April to October" },
+      { label: "Included", value: "Wi-Fi, tea and coffee, BBQ and Pioneer Hut, outdoor bath at the Humble Hut" },
+      { label: "Pets", value: "No pets" },
+      { label: "Minimum stay", value: "3 nights over long weekends" },
+      { label: "Book", value: "diamondvalecottages.com.au · (07) 4681 3367 · stay@diamondvaleestate.com.au" },
+      { label: "Location", value: "2.6 km from the Stanthorpe post office, including the 600 m driveway" },
+    ],
+    pros: [
+      "AORA and Dingo Dave stayed and loved it",
+      "Peaceful bushland and creek, yet close to town",
+      "Wood fireplaces in every cottage",
+      "Owners David and Rachael live on the property",
+    ],
+    cons: [
+      "No pets",
+      "No caravans or camping",
+      "Payments are non-refundable, though a booking can be moved once",
+    ],
+    sources: [
+      "Diamondvale Estate website (diamondvalecottages.com.au): cottages, FAQs, terms and conditions, contact, Pioneer Hut and Humble Hut pages, via the Internet Archive copy of November 2025",
+      "Queensland Country and Book Australia listings: 26 Diamondvale Road, Stanthorpe QLD 4380, from $295 a night, check-in 2pm, check-out 10am, checked December 2026",
+      "Google Maps pin for the property’s own map link on its contact page: -28.6656989, 151.949355",
+      "Dave Darmody, December 2026: AORA and Dingo have stayed here and loved it",
+    ],
+  },
 ];
